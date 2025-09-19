@@ -1,0 +1,966 @@
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<!--[if lte IE 8]><html class="lte-ie8" lang="en"><![endif]-->
+<!--[if IE 9]><html class="ie9" lang="en"><![endif]-->
+<!--[if gt IE 9]><!--><html lang="en"><!--<![endif]-->
+<head>
+
+    <script>var HODCJ = {};</script>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+    <title>Cookies</title>
+
+    <link rel="shortcut icon" href="/assets/images/favicon.ico?rW-RJD1bgBezXg9J1tOYiw" type="image/x-icon">
+<link rel="apple-touch-icon-precomposed" sizes="144x144" href="/assets/images/apple-touch-icon-144x144.png?rW-RJD1bgBezXg9J1tOYiw">
+<link rel="apple-touch-icon-precomposed" sizes="114x114" href="/assets/images/apple-touch-icon-114x114.png?rW-RJD1bgBezXg9J1tOYiw">
+<link rel="apple-touch-icon-precomposed" sizes="72x72" href="/assets/images/apple-touch-icon-72x72.png?rW-RJD1bgBezXg9J1tOYiw">
+<link rel="apple-touch-icon-precomposed" href="/assets/images/apple-touch-icon-57x57.png?rW-RJD1bgBezXg9J1tOYiw">
+<meta property="og:image" content="/assets/images/opengraph-image.png?rW-RJD1bgBezXg9J1tOYiw">
+    <!--[if lt IE 9]>
+<script src="/assets/javascripts/lib/html5.js?rW-RJD1bgBezXg9J1tOYiw"></script>
+<![endif]-->
+<!--[if IE]> <![if !lte IE 8]> <![endif]-->
+<link href="/assets/stylesheets/style.css?rW-RJD1bgBezXg9J1tOYiw" media="all" rel="stylesheet">
+<!--[if IE]> <![endif]> <![endif]-->
+<!--[if lte IE 8]>
+<link href="/assets/stylesheets/lte-ie8.css?rW-RJD1bgBezXg9J1tOYiw" media="all" rel="stylesheet">
+<![endif]-->
+
+    
+
+    
+<script>
+    window.addEventListener("load", function () {
+        if (window.dtrum != null) {
+            
+            dtrum.disable();
+            
+        }
+    });
+</script>
+
+
+
+    <script src="/assets/javascripts/head.js?rW-RJD1bgBezXg9J1tOYiw"></script>
+    
+</head>
+<body id="cookies">
+<script>
+    if (HODCJ.featureDetection.runEnhancedExperience()) {
+        document.body.className = ((document.body.className) ? document.body.className + ' js-enabled' : 'js-enabled');
+    }
+</script>
+<div id="skiplink-container">
+    <div>
+        <a href="#content" class="skiplink">Skip to main content</a>
+    </div>
+</div>
+
+
+    
+    
+        <div class="cookie-banner" data-nosnippet role="region" aria-label="Cookies on UK Visas and Immigration services">
+            <div id="cookie-banner-message" class="govuk-cookie-banner__message govuk-width-container">
+                <div class="govuk-grid-row">
+                    <div class="govuk-grid-column-two-thirds">
+                        <h2 class="govuk-cookie-banner__heading govuk-heading-m">Cookies on UK Visas and Immigration services</h2>
+
+                        <div class="govuk-cookie-banner__content">
+                            <p class="govuk-body">  We use some essential cookies to make this service work. </p>
+                            <p class="govuk-body">  We use analytics and marketing cookies to understand how you use this service, make improvements and improve the relevancy of advertising campaigns you receive in social channels and other online platforms, such as Google. </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <noscript><style> #accept-cookies, #reject-cookies {
+                        display: none
+                    } </style></noscript>
+                    <button value="accept" id="accept-cookies" type="button" name="cookies" class="govuk-button" data-module="govuk-button">
+                    Accept all
+                </button>
+                <button value="reject" id="reject-cookies"  type="button" name="cookies" class="govuk-button" data-module="govuk-button">
+                    Reject all
+                </button>
+                <a class="govuk-link" href="/cookies">View cookies</a>
+            </div>
+        </div>
+
+        <div id="accepted-cookies-message" class="govuk-cookie-banner__message govuk-width-container" hidden>
+
+            <div class="govuk-grid-row">
+                <div class="govuk-grid-column-two-thirds">
+
+                    <div class="govuk-cookie-banner__content">
+                        <p class="govuk-body">You have accepted analytics and marketing cookies. You can <a class="govuk-link" href="/cookies">change your cookie settings</a> at any time.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <a href="#" role="button" draggable="false" class="hide-cookie-message govuk-button" data-module="govuk-button">
+                    Hide this message
+                </a>
+            </div>
+        </div>
+
+        <div id="rejected-cookies-message" class="govuk-cookie-banner__message govuk-width-container" hidden>
+
+            <div class="govuk-grid-row">
+                <div class="govuk-grid-column-two-thirds">
+
+                    <div class="govuk-cookie-banner__content">
+                        <p class="govuk-body">You have rejected analytics and marketing cookies. You can <a class="govuk-link" href="/cookies">change your cookie settings</a> at any time.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <a href="#" role="button" draggable="false" class="hide-cookie-message govuk-button" data-module="govuk-button">
+                    Hide this message
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('accept-cookies').onclick = (e) => {
+            let cookiePolicy = JSON.parse(window.GOVUK.getCookie('cookies_policy'))
+            cookiePolicy = {
+                ...cookiePolicy,
+                essential: true,
+                analytics: true,
+                marketing: true
+            }
+            window.GOVUK.cookie('cookies_policy',encodeURIComponent(JSON.stringify(cookiePolicy)),{days: 365})
+            window.GOVUK.cookie('cookies_preferences_set',encodeURIComponent(JSON.stringify(true)),{days: 365})
+
+            document.getElementById("cookie-banner-message").hidden = true
+            document.getElementById("accepted-cookies-message").hidden = false
+            document.querySelector("#accepted-cookies-message .hide-cookie-message")
+                    .onclick = () => window.location.reload()
+        }
+
+        document.getElementById('reject-cookies').onclick = (e) => {
+            let cookiePolicy = JSON.parse(window.GOVUK.getCookie('cookies_policy'))
+
+            cookiePolicy = {
+                ...cookiePolicy,
+                essential: true,
+                analytics: false,
+                marketing: false
+            }
+
+            window.GOVUK.cookie('cookies_policy', encodeURIComponent(JSON.stringify(cookiePolicy)), {days: 365})
+            window.GOVUK.cookie('cookies_preferences_set', encodeURIComponent(JSON.stringify(true)), {days: 365})
+
+            document.getElementById("cookie-banner-message").hidden = true
+            document.getElementById("rejected-cookies-message").hidden = false
+            document.querySelector("#rejected-cookies-message .hide-cookie-message")
+                    .onclick = () => document.getElementsByClassName("cookie-banner")[0].hidden = true;
+        }
+    </script>
+
+
+
+
+
+<header role="banner" id="global-header" class="with-proposition">
+    <div class="header-wrapper">
+        <div class="header-global">
+            <div class="header-logo">
+                <a href="https://www.gov.uk/" class="content" id="logo" title="Go to the GOV.UK homepage" target="_blank">
+                    <img src="/assets/images/govuk-icon-mask.svg?rW-RJD1bgBezXg9J1tOYiw" alt=""> GOV.UK
+                </a>
+            </div>
+        </div>
+        <div class="header-proposition">
+            <div class="content">
+                <nav role="navigation" id="proposition-menu" aria-label="proposition-menu">
+                    <span class="home" id="proposition-name">Visas and Immigration</span>
+                </nav>
+            </div>
+        </div>
+		
+
+
+
+    </div>
+</header>
+
+<div id="global-header-bar">
+    <div class="inner-block">
+        <div class="header-bar"></div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+<main id="content" role="main">
+
+    <section>
+        <div id="toggle" style="padding-bottom: 20px">
+        
+
+<div id="language-toggle">
+    <span style="float: right">
+        
+            <a class="langUnlink">English</a> |
+            <a href='/setLang/cy'>Cymraeg</a>
+        
+    </span>
+    <script>
+        const elementsToUnlink = document.getElementsByClassName("langUnlink")
+        for(let i=0; i< elementsToUnlink.length; i++){
+           elementsToUnlink[i].style.color = "#000000";
+        }
+    </script>
+</div>
+        </div>
+        <div class="content-max-width">
+            <header>
+    <h1>Cookies</h1>
+
+</header>
+
+
+            <div id="success_div" style="display: none">
+                <div class="govuk-notification-banner govuk-notification-banner--success" role="alert" aria-labelledby="govuk-notification-banner-title" data-module="govuk-notification-banner">
+                    <div class="govuk-notification-banner__header">
+                        <h2 class="govuk-notification-banner__title" id="govuk-notification-banner-title">
+                        Success
+                        </h2>
+                    </div>
+                    <div class="govuk-notification-banner__content">
+                        <p class="govuk-notification-banner__heading">
+                        Your cookie settings were saved
+                        </p>
+                        <a class="govuk-notification-banner__link" href="#" onclick="javascript:window.history.back(-1);
+                        return false;">Go back to the page you were looking at</a>
+                    </div>
+                </div>
+            </div>
+            <div role="article" class="static">
+                <p>Cookies are files saved on your phone, tablet, or computer when you visit a website.</p>
+                <p>We use cookies to:</p><ul><li>remember what messages you have been shown so we do not show them again</li><li>understand how you use this service so we can update and improve it</li><li>keep track of your online application</li><li>improve the relevancy of advertising campaigns you receive in social channels and other online platforms, such as Google.</li></ul>
+                <div class="application-notice">
+                The cookies we use do not identify you. You remain in control of optional and consent-based cookie preferences at all times, these can be refreshed or amended within your browser services.
+                </div>
+
+                <h2>Essential cookies</h2>
+                <h3>Introductory cookie message</h3>
+                <p>When you first use this service, we show a cookie message. This gives you the option to accept or reject non-essential cookies. We then store a cookie so that your computer knows you have seen it and you are not shown this message again.</p>
+                <p><p>Only essential cookies are generated automatically. Optional cookies for marketing and analytics purposes have to be enabled by you. The information these cookies collect will not personally identify you but are used to make the site work better for you by remembering activities and preferences.</p></p>
+
+                <table class="govuk-table">
+                    <thead class="govuk-table__header">
+                        <tr class="govuk-table__row">
+                            <th class="govuk-table__header" scope="col">Cookie name</th>
+                            <th class="govuk-table__header" scope="col">Cookie purpose</th>
+                            <th class="govuk-table__header" scope="col">Expiration</th>
+                        </tr>
+                    </thead>
+                    <tbody class="govuk-table__body">
+                        <tr class="govuk-table__row">
+                            <td class="govuk-table__cell">cookies_policy</td>
+                            <td class="govuk-table__cell">Saves your cookie consent settings</td>
+                            <td class="govuk-table__cell">1 year</td>
+                        </tr>
+                        <tr class="govuk-table__row">
+                            <td class="govuk-table__cell">cookies_preferences_set</td>
+                            <td class="govuk-table__cell">Lets us know you have saved your cookie consent settings</td>
+                            <td class="govuk-table__cell">1 year</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div role="article" class="static">
+                <h3>Your progress when applying</h3>
+                <p>When you apply using the service, we will set a cookie to remember your progress through the forms. This cookie does not store your personal data and is deleted once you have completed the transaction.</p>
+                <table class="govuk-table">
+                    <thead class="govuk-table__header">
+                        <tr class="govuk-table__row">
+                            <th class="govuk-table__header" scope="col">Cookie name</th>
+                            <th class="govuk-table__header" scope="col">Cookie purpose</th>
+                            <th class="govuk-table__header" scope="col">Expiration</th>
+                        </tr>
+                    </thead>
+                    <tbody class="govuk-table__body">
+                        <tr class="govuk-table__row">
+                            <td class="govuk-table__cell">UKV&I_SESSION</td>
+                            <td class="govuk-table__cell">Stores an ID for your application while you are applying</td>
+                            <td class="govuk-table__cell">When you close your browser or when you click the sign out link</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div role="article" class="static">
+                <h2>Analytics cookies (optional)</h2>
+                <h3>Measuring website usage</h3>
+                <p>With your permission, we use Google Analytics to collect information about how you use this service. This helps us check the service is meeting your needs and make improvements.</p>
+                <p>Google Analytics stores information about:</p><ul><li>how you got to the site</li><li>pages you visit and how long you spend on them</li><li>what you click on</li></ul>
+                <p>No personal details are stored with this information, so you cannot be identified.</p>
+                <div class="application-notice">
+                    <p>We do not allow Google to use or share our analytics data.</p>
+                </div>
+
+                <table class="govuk-table">
+                    <thead class="govuk-table__header">
+                        <tr class="govuk-table__row">
+                            <th class="govuk-table__header" scope="col">Cookie name</th>
+                            <th class="govuk-table__header" scope="col">Cookie purpose</th>
+                            <th class="govuk-table__header" scope="col">Expiration</th>
+                        </tr>
+                    </thead>
+                    <tbody class="govuk-table__body">
+                        <tr class="govuk-table__row">
+                            <td class="govuk-table__cell">_ga</td>
+                            <td class="govuk-table__cell">Counts how many users visit our service by tracking if you have visited before and which pages you visit</td>
+                            <td class="govuk-table__cell">2 years</td>
+                        </tr>
+                        <tr class="govuk-table__row">
+                            <td class="govuk-table__cell">_gat</td>
+                            <td class="govuk-table__cell">Counts how many users visit our service by tracking if you have visited before and which pages you visit</td>
+                            <td class="govuk-table__cell">1 minute</td>
+                        </tr>
+                        <tr class="govuk-table__row">
+                            <td class="govuk-table__cell">_gid</td>
+                            <td class="govuk-table__cell">Counts how many users visit our service by tracking if you have visited before and which pages you visit</td>
+                            <td class="govuk-table__cell">1 day</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <br>
+                <h3>Measuring the health of our systems</h3>
+                <p>With your permission, we use Dynatrace to measure the health of our systems. Dynatrace captures data on the infrastructure of our service to help us diagnose problems and keep the service running.</p><p>One way it does this is through real user monitoring. This lets us know if your digital experience is slow and which parts of the website are experiencing errors.</p>
+
+                <table class="govuk-table">
+                    <thead class="govuk-table__header">
+                        <tr class="govuk-table__row">
+                            <th class="govuk-table__header" scope="col">Cookie name</th>
+                            <th class="govuk-table__header" scope="col">Cookie purpose</th>
+                            <th class="govuk-table__header" scope="col">Expiration</th>
+                        </tr>
+                    </thead>
+                    <tbody class="govuk-table__body">
+                        <tr class="govuk-table__row">
+                            <td class="govuk-table__cell">dtCookie</td>
+                            <td class="govuk-table__cell">Helps us monitor our service and deliver a better experience</td>
+                            <td class="govuk-table__cell">When you close your browser</td>
+                        </tr>
+                        <tr class="govuk-table__row">
+                            <td class="govuk-table__cell">dtLatC</td>
+                            <td class="govuk-table__cell">Helps us monitor our service and deliver a better experience</td>
+                            <td class="govuk-table__cell">When you close your browser</td>
+                        </tr>
+                        <tr class="govuk-table__row">
+                            <td class="govuk-table__cell">dtPC</td>
+                            <td class="govuk-table__cell">Helps us monitor our service and deliver a better experience</td>
+                            <td class="govuk-table__cell">When you close your browser</td>
+                        </tr>
+                        <tr class="govuk-table__row">
+                            <td class="govuk-table__cell">dtSa</td>
+                            <td class="govuk-table__cell">Helps us monitor our service and deliver a better experience</td>
+                            <td class="govuk-table__cell">When you close your browser</td>
+                        </tr>
+                        <tr class="govuk-table__row">
+                            <td class="govuk-table__cell">rxVisitor</td>
+                            <td class="govuk-table__cell">Helps us monitor our service and deliver a better experience</td>
+                            <td class="govuk-table__cell">2 years or when you close your browser (depending on the system)</td>
+                        </tr>
+                        <tr class="govuk-table__row">
+                            <td class="govuk-table__cell">rxvt</td>
+                            <td class="govuk-table__cell">Helps us monitor our service and deliver a better experience</td>
+                            <td class="govuk-table__cell">When you close your browser</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <noscript>
+                <p>We cannot change your cookie settings at the moment because JavaScript is not running in your browser. To fix this try:</p><ul><li> turning on JavaScript in your browser settings</li><li> reload this page</li></ul>
+                <style>
+                        #analytics_content {
+                            display: none;
+                        }
+                </style>
+            </noscript>
+
+            <div class="govuk-grid-row" id="analytics_content">
+                <div class="govuk-grid-column-two-thirds">
+                    <div class="govuk-form-group">
+                        <fieldset class="govuk-fieldset">
+                            <legend class="govuk-fieldset__legend govuk-fieldset__legend--s">
+                            Do you want to accept analytics cookies?
+                            </legend>
+                            <div class="govuk-radios" data-module="govuk-radios" style="display: flex">
+                                <div class="govuk-radios__item">
+                                    <input class="govuk-radios__input" id="analytics_cookies_yes" name="analytics-cookies" type="radio" value="yes">
+                                    <label class="govuk-label govuk-radios__label" for="analytics_cookies_yes">
+                                    Yes
+                                    </label>
+                                </div>
+                                <div class="govuk-radios__item">
+                                    <input class="govuk-radios__input" id="analytics_cookies_no" name="analytics-cookies" type="radio" value="no">
+                                    <label class="govuk-label govuk-radios__label" for="analytics_cookies_no">
+                                    No
+                                    </label>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+            <div role="article" class="static">
+                <h2>Marketing cookies (optional)</h2>
+                <p><p>We use cookies to enhance the relevance and engagement of our marketing efforts. By enabling marketing cookies, you allow us to tailor our marketing to your specific interests, improve performance reporting, and prevent repetitive ad displays. For instance, these cookies remember your previous interactions and visits to our website.</p><p>Additionally, we may utilise data from conversion cookies to assess the effectiveness of our ads and to expand the reach of our advertising efforts. The following non-essential cookies are used on this site:</p></p>
+
+                <table class="govuk-table">
+                    <thead class="govuk-table__header">
+                        <tr class="govuk-table__row">
+                            <th class="govuk-table__header" scope="col">Cookie name</th>
+                            <th class="govuk-table__header" scope="col">Cookie purpose</th>
+                            <th class="govuk-table__header" scope="col">Expiration</th>
+                        </tr>
+                    </thead>
+                    <tbody class="govuk-table__body">
+                        <tr class="govuk-table__row">
+                            <td class="govuk-table__cell">_rdt_uuid</td>
+                            <td class="govuk-table__cell">Used to attribute conversions back to Reddit Ads</td>
+                            <td class="govuk-table__cell">3 months</td>
+                        </tr>
+                        <tr class="govuk-table__row">
+                            <td class="govuk-table__cell">fbp</td>
+                            <td class="govuk-table__cell">This cookie is set by Facebook to display advertisements when either on Facebook or on a digital platform powered by Facebook advertising, after visiting the website.</td>
+                            <td class="govuk-table__cell">2 months</td>
+                        </tr>
+                        <tr class="govuk-table__row">
+                            <td class="govuk-table__cell">_gcl_au</td>
+                            <td class="govuk-table__cell">Used to measure ad and campaign performance and conversion rates for Google ads on a site visited</td>
+                            <td class="govuk-table__cell">3 months</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <noscript>
+                <p>We cannot change your cookie settings at the moment because JavaScript is not running in your browser. To fix this try:</p><ul><li> turning on JavaScript in your browser settings</li><li> reload this page</li></ul>
+                <style>
+                        #marketing_content {
+                            display: none;
+                        }
+                </style>
+            </noscript>
+
+            <div class="govuk-grid-row" id="marketing_content">
+                <div class="govuk-grid-column-two-thirds">
+                    <div class="govuk-form-group">
+                        <fieldset class="govuk-fieldset">
+                            <legend class="govuk-fieldset__legend govuk-fieldset__legend--s">
+                            Do you want to accept marketing cookies?
+                            </legend>
+                            <div class="govuk-radios" data-module="govuk-radios" style="display: flex">
+                                <div class="govuk-radios__item">
+                                    <input class="govuk-radios__input" id="marketing_cookies_yes" name="marketing-cookies" type="radio" value="yes">
+                                    <label class="govuk-label govuk-radios__label" for="marketing_cookies_yes">
+                                    Yes
+                                    </label>
+                                </div>
+                                <div class="govuk-radios__item">
+                                    <input class="govuk-radios__input" id="marketing_cookies_no" name="marketing-cookies" type="radio" value="no">
+                                    <label class="govuk-label govuk-radios__label" for="marketing_cookies_no">
+                                    No
+                                    </label>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+
+                    <button class="govuk-button" data-module="govuk-button" id="toggle_success_banner_btn">
+                    Save cookie settings
+                    </button>
+                </div>
+            </div>
+
+
+        
+    </section>
+
+    <script>
+            const success_banner_div = document.getElementById("success_div");
+            const save_cookies_btn = document.getElementById("toggle_success_banner_btn");
+            const analytics_yes_option = document.getElementById("analytics_cookies_yes");
+            const analytics_no_option = document.getElementById("analytics_cookies_no");
+            const marketing_yes_option = document.getElementById("marketing_cookies_yes");
+            const marketing_no_option = document.getElementById("marketing_cookies_no");
+
+            window.onload = function () {
+                let cookiePolicy = JSON.parse(window.GOVUK.getCookie('cookies_policy'))
+                if (cookiePolicy != null) {
+                    if(cookiePolicy.analytics != null && cookiePolicy.analytics) {
+                        analytics_yes_option.checked = true;
+                        analytics_no_option.checked = false;
+                    } else {
+                        analytics_yes_option.checked = false;
+                        analytics_no_option.checked = true;
+                    }
+
+                    if (cookiePolicy.marketing != null && cookiePolicy.marketing) {
+                        marketing_yes_option.checked = true;
+                        marketing_no_option.checked = false;
+                    } else {
+                        marketing_yes_option.checked = false;
+                        marketing_no_option.checked = true;
+                    }
+                } else {
+                    analytics_no_option.checked = true;
+                    marketing_no_option.checked = true;
+                }
+            }
+
+            save_cookies_btn.onclick = function () {
+                success_banner_div.style.display = "inline";
+                success_banner_div.scrollIntoView();
+
+                let cookiePolicy = JSON.parse(window.GOVUK.getCookie('cookies_policy'))
+
+                cookiePolicy = {
+                    ...cookiePolicy,
+                    essential: true,
+                    analytics: analytics_yes_option.checked,
+                    marketing: marketing_yes_option.checked
+                }
+
+                if (analytics_no_option.checked) {
+                    deleteAnalyticsCookies();
+                }
+
+                if (marketing_no_option.checked) {
+                    deleteMarketingCookies();
+                }
+
+                window.GOVUK.cookie('cookies_policy', encodeURIComponent(JSON.stringify(cookiePolicy)), {days: 365})
+                window.GOVUK.cookie('cookies_preferences_set', encodeURIComponent(JSON.stringify(true)), {days: 365})
+
+                function deleteAnalyticsCookies() {
+                    GOVUK.deleteFromDomain('_gat');
+                    GOVUK.deleteFromDomain('_gid');
+                    GOVUK.deleteFromDomain('_ga');
+
+                    sessionStorage.removeItem("dtDisabled")
+                    sessionStorage.removeItem('dtCookie')
+                    sessionStorage.removeItem("rxvisitid")
+                    sessionStorage.removeItem("rxVisitor")
+                    sessionStorage.removeItem("rxvt")
+
+                    GOVUK.deleteFromDomain("dtCookie")
+                    GOVUK.deleteFromDomain("dtLatC")
+                    GOVUK.deleteFromDomain("dtPC")
+                    GOVUK.deleteFromDomain("dtSa")
+                    GOVUK.deleteFromDomain("rxVisitor")
+                    GOVUK.deleteFromDomain("rxvt")
+                }
+
+                function deleteMarketingCookies() {
+                    GOVUK.deleteFromDomain('_fbp');
+                    GOVUK.deleteFromDomain('_rdt_uuid');
+                    GOVUK.deleteFromDomain('_gcl_au');
+                }
+
+            }
+    </script>
+
+</main>
+
+    
+
+<footer id="footer" role="contentinfo">
+    <div class="footer-wrapper">
+        <div class="footer-meta">
+            <div class="footer-meta-inner">
+                <h2 class="visuallyhidden">Support links</h2>
+                <ul>
+                    <li><a href="/cookies" target="">Cookies</a></li>
+                    <li><a href="/termsAndConditions" target="">Terms and Conditions</a></li>
+                    <li><a href="https://www.gov.uk/government/publications/personal-information-use-in-borders-immigration-and-citizenship" target="">Privacy Policy</a></li>
+                    <li><a href="/accessibilityStatement" target="_blank">Accessibility Statement</a></li>
+                </ul>
+                <div class="open-government-licence">
+                    <p class="logo"><a href="http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3" target="_blank" rel="external"><img src="/assets/images/open-government-licence_2x.png?rW-RJD1bgBezXg9J1tOYiw" alt="OGL"></a></p>
+                        <p>All content is available under the <a href=http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3 target=_blank rel=external>Open Government Licence v3.0</a>, except where otherwise stated</p>
+                </div>
+            </div>
+            <div class="copyright">
+                    <a href="http://www.nationalarchives.gov.uk/information-management/our-services/crown-copyright.htm" target="_blank" rel="external">&copy; Crown copyright</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+    HODCJ.analytics.addTrackingListeners();
+    HODCJ.analytics.addSectionEvents();
+    if (HODCJ.featureDetection.runEnhancedExperience()) {
+        
+window.HODCJ = window.HODCJ || {};
+
+HODCJ.messages = {
+
+    get : function(category, label) {
+        if (HODCJ.langKey) {
+            return this.en[category][label] + ' ' + this[HODCJ.langKey][category][label];
+        } else {
+            return this.en[category][label];
+        }
+    },
+
+    getSplit: function(category, label) {
+        var obj = {
+            'en': this.en[category][label]
+        };
+
+        if (HODCJ.langKey) {
+            obj.alt = this[HODCJ.langKey][category][label]
+        }
+
+        return obj;
+    }
+};
+
+HODCJ.messages.en = {
+    appointmentBooking: {
+        ERROR: 'appointmentBooking.ajaxError',
+        ACCESSIBLE_TOGGLE: 'appointmentBooking.accessibleToggle',
+        ACCESSIBLE_TOGGLE_LINK: 'appointmentBooking.accessibleToggleLink',
+        ACCESSIBLE_TOGGLE_LINK_BACK: 'appointmentBooking.accessibleToggleLinkBack',
+        APPOINTMENT_SELECTED_LABEL: 'appointmentBooking.appointmentSelected',
+        APPOINTMENT_SELECTED_PRIMETIME: 'appointmentBooking.primeTimeSlot.label',
+        APPOINTMENT_SELECTED_INCOUNTRY_PRIMETIME: 'appointmentBooking.inCountryPrimeTimeSlot.label'
+    },
+    calendarPicker: {
+        SUNDAY: 'Sunday',
+        SUNDAY_SHORT: 'Sun',
+        MONDAY: 'Monday',
+        MONDAY_SHORT: 'Mon',
+        TUESDAY: 'Tuesday',
+        TUESDAY_SHORT: 'Tue',
+        WEDNESDAY: 'Wednesday',
+        WEDNESDAY_SHORT: 'Wed',
+        THURSDAY: 'Thursday',
+        THURSDAY_SHORT: 'Thur',
+        FRIDAY: 'Friday',
+        FRIDAY_SHORT: 'Fri',
+        SATURDAY: 'Saturday',
+        SATURDAY_SHORT: 'Sat',
+        PREVIOUS_MONTH_LABEL: 'Go to previous month',
+        NEXT_MONTH_LABEL: 'Go to next month',
+        PREVIOUS_MONTH_DESCRIPTION: 'Displays the available bookings for the previous month',
+        NEXT_MONTH_DESCRIPTION: 'Displays the available bookings for the next month',
+        PREVIOUSWEEK: 'Previous Week',
+        NEXTWEEK: 'Next Week'
+    },
+    characterCount: {
+        CHARACTERS_REMAINING: '{{remain}} characters remaining of {{max}} characters'
+    },
+    emailConfirmation: {
+        DESCRIPTION: 'An email will be sent to:'
+    },
+    identityTravel: {
+        NATIONALITY: 'Country of nationality',
+        OTHER_NATIONALITY: 'Other country of nationality',
+        OTHER_COUNTRY: 'Other country to travel to',
+        REMOVE: '- Remove this nationality',
+        SCREENREADERTEXT: 'Type the name of a country; use the arrow keys to navigate and &#x27;enter&#x27; to select one.'
+    },
+    criminalRecord: {
+        CRIMINAL_RECORD_COUNTRY: 'overseasCriminalRecordCountries.countryRefs.other.label',
+    },
+    internationalPhoneNumber: {
+        LABEL: 'Telephone number',
+        ACCESSIBILITY_INTL_CODE_LABEL: 'International code',
+        ACCESSIBILITY_LABEL: 'Number',
+        OTHER_LABEL: 'Another telephone number',
+        REMOVE: '- Remove this telephone number?'
+    },
+    nationalInsuranceNumber: {
+        LABEL: 'What is your current National Insurance number?',
+        OTHER_LABEL: 'Another National Insurance number',
+        REMOVE: '- Remove this number?',
+        DESCRIBE: 'Example QQ 12 34 56 C'
+    },
+    languagesTheChildCanSpeak: {
+        LABEL: 'What languages can {0} speak?',
+        OTHER_LABEL: 'Another language',
+        REMOVE: '- Remove this language?',
+        DESCRIBE: 'Please add known languages including English'
+    },
+    languagesApplicantSpeaks: {
+        LABEL: 'What languages do you speak fluently?',
+        OTHER_LABEL: 'Another language',
+        REMOVE: '- Remove this language',
+        DESCRIBE: 'List languages'
+    },
+    languagesApplicantSpeaksChild: {
+        LABEL: 'What languages do you speak fluently?',
+        OTHER_LABEL: 'Another language',
+        REMOVE: '- Remove this language',
+        DESCRIBE: 'List languages'
+    },
+    languagesApplicantSpeaksChildFlrAf: {
+        LABEL: 'What languages do you speak fluently?',
+        OTHER_LABEL: 'Another language',
+        REMOVE: '- Remove this language',
+        DESCRIBE: 'List languages'
+    },
+    languagesPartnerSpeaks: {
+        LABEL: 'What languages does your partner speak fluently?',
+        OTHER_LABEL: 'Another language',
+        REMOVE: '- Remove this language',
+        DESCRIBE: 'List languages'
+    },
+    languagesPartnerSpeaksChild: {
+        LABEL: 'What languages does your partner speak fluently?',
+        OTHER_LABEL: 'Another language',
+        REMOVE: '- Remove this language',
+        DESCRIBE: 'List languages'
+    },
+    homeOfficeReferenceNumbers: {
+        LABEL: 'Enter any Home Office reference numbers',
+        OTHER_LABEL: 'Additional Home office reference number',
+        REMOVE: 'Remove this number',
+        DESCRIBE: 'homeOfficeReferenceNumbers.hint'
+    },
+    parentOneSponsorHomeOfficeReferenceNumber: {
+        LABEL: 'Enter any Home Office reference numbers',
+        OTHER_LABEL: 'Additional Home Office reference number',
+        REMOVE: 'Remove this number',
+        DESCRIBE: 'If a previous application has been made to remain in the UK, a reference number can be found on letters from the Home Office, called &#x27;Our Ref&#x27; or &#x27;Case ID&#x27;. If not known, select &#x27;No&#x27;.'
+    },
+    suiPreviousEndorsement: {
+        LABEL: 'List your previous endorsing bodies (if different from your current endorsing body)',
+        REMOVE: 'Remove this endorsing body',
+    },
+    sponsorNameAndHomeOfficeRefNumbers: {
+        LABEL: 'Home Office reference number (if applicable)',
+        OTHER_LABEL: 'Additional Home office reference number',
+        REMOVE: 'Remove this number',
+        DESCRIBE: 'sponsorNameAndHomeOfficeRefNumbers.hint'
+    },
+    changeDependantPartnerHomeOfficeReferenceNumber: {
+        LABEL: 'changeDependantPartnerHomeOfficeReferenceNumber.label',
+        OTHER_LABEL: 'changeDependantPartnerHomeOfficeReferenceNumber.other.label',
+        REMOVE: 'changeDependantPartnerHomeOfficeReferenceNumber.remove.label',
+        DESCRIBE: 'changeDependantPartnerHomeOfficeReferenceNumber.hint'
+    },
+    partnerHomeOfficeReferenceNumbers: {
+        LABEL: 'Enter any Home Office reference numbers',
+        OTHER_LABEL: 'Remove this number',
+        REMOVE: 'Remove this number',
+        DESCRIBE: 'partnerHomeOfficeReferenceNumbers.hint'
+    },
+    eeaHomeOfficeReferenceNumber: {
+        LABEL: 'eeaHomeOfficeReferenceNumber.label',
+        OTHER_LABEL: 'eeaHomeOfficeReferenceNumber.other.label',
+        REMOVE: 'eeaHomeOfficeReferenceNumber.remove.label',
+        DESCRIBE: 'eeaHomeOfficeReferenceNumber.hint'
+    },
+    languagesSponsorSpeaks: {
+        LABEL: 'What languages does {0} speak fluently?',
+        OTHER_LABEL: 'Another language',
+        REMOVE: '- Remove this language',
+        DESCRIBE: 'List languages'
+    },
+    languagesApplicantAndPartnerUseToCommunicate: {
+        LABEL: 'What languages do you and your partner use to communicate with each other?',
+        OTHER_LABEL: 'Another language',
+        REMOVE: '- Remove this language',
+        DESCRIBE: 'List languages'
+    },
+    languagesApplicantAndPartnerUseToCommunicateChild: {
+        LABEL: 'What languages do you and your partner use to communicate with each other?',
+        OTHER_LABEL: 'Another language',
+        REMOVE: '- Remove this language',
+        DESCRIBE: 'List languages'
+    },
+    languagesApplicantAndPartnerUseToCommunicateChildFlrAf: {
+        LABEL: 'What languages do you and your partner use to communicate with each other?',
+        OTHER_LABEL: 'Another language',
+        REMOVE: '- Remove this language',
+        DESCRIBE: 'List languages'
+    },
+    languagesApplicantAndSponsorUseToCommunicate: {
+        LABEL: 'What languages do you and {0} use to communicate with each other?',
+        OTHER_LABEL: 'Another language',
+        REMOVE: '- Remove this language',
+        DESCRIBE: 'List languages'
+    },
+    otherInformation: {
+        CHARACTERS_REMAINING: 'characters remaining'
+    },
+    password: {
+        TOO_SHORT: 'Your password is too short',
+        NO_ALPHA: 'password.strength.alpha',
+        NO_UPPER: 'password.strength.uppercase',
+        NO_SPECIAL: 'password.strength.specialChars',
+        NO_NUMBER: 'password.strength.number',
+        ERROR_MISMATCH: 'Check your password - you need to enter the same password twice',
+        ERROR_MESSAGE: 'Your password must include at least 3 of the following: uppercase letter, lowercase letter, number or symbol'
+    },
+    printConfirmation: {
+        BUTTON: 'Print confirmation',
+    },
+    progressIndicator: {
+        SHOW_ALL: 'Show all steps',
+        DOWNLOAD_PRINT: 'Download and print',
+        HIDDEN_CURRENT_IDENTIFIER: ' - current step'
+    },
+    timePicker: {
+        PRIME_TIME_APPOINTMENT: 'appointmentBooking.primeTimeSlot.label'
+    },
+    sectionSummary: {
+        SHOW_ANSWERS: 'Show and edit answers',
+        HIDE_ANSWERS: 'Hide your answers'
+    },
+    validation: {
+        SUMMARY_HEADER: 'Review your answers:'
+    },
+    buttonState: {
+        SAVING: 'Saving...'
+    },
+    buttonState: {
+        SAVING: 'Saving...'
+    },
+    addressLookupInput: {
+        BAD_POSTCODE: 'Enter a valid UK postcode',
+        POSTCODE_NOT_FOUND: 'No details are held for this postcode, enter your details manually',
+        MANUAL_ENTRY: 'Enter address manually',
+        POSTCODE_SEARCH: 'Search for address'
+    },
+    mobileNumberConfirmation: {
+        DESCRIPTION: 'A code will be sent to:'
+    }
+};
+
+
+
+
+        HODCJ.flags = {};
+        
+HODCJ.flags["CI_GLOBAL_TALENT_MIGRATOR"] = true;
+HODCJ.flags["eeaPrSponsorRoute"] = false;
+HODCJ.flags["T2_APPENDIX_FM_CHILD_OOC_PROTECTION_STATUS_UPDATES"] = false;
+HODCJ.flags["CI_DJ47864"] = true;
+HODCJ.flags["retireStandardVisitVisaEnabled"] = true;
+HODCJ.flags["T4_RQF_WARNING_IWP"] = false;
+HODCJ.flags["T4_AUK1_BMT_ONBOARDING"] = false;
+HODCJ.flags["T2_DJ40068"] = false;
+HODCJ.flags["ihsT4DesPopulation"] = true;
+HODCJ.flags["CI_DJ48388"] = true;
+HODCJ.flags["T1_VIGNETTE_DECOMMISSIONING_TRANCHE_1"] = true;
+HODCJ.flags["DJ37502"] = false;
+HODCJ.flags["extendedRetentionPeriod"] = true;
+HODCJ.flags["emailVerificationEnabled"] = true;
+HODCJ.flags["roaGoLive"] = false;
+HODCJ.flags["streamlinedAbsences"] = false;
+HODCJ.flags["blockRulesCacheEnabled"] = true;
+HODCJ.flags["CI_DJ48249"] = false;
+HODCJ.flags["T2_SALARY_RENAME_PBS_IWP"] = true;
+HODCJ.flags["CI_DJ47052"] = true;
+HODCJ.flags["CI_SUSO_CHANGES"] = false;
+HODCJ.flags["uanBarcode"] = true;
+HODCJ.flags["T2_MAB_INTEGRATION"] = true;
+HODCJ.flags["preview"] = true;
+HODCJ.flags["T4_DJ45755"] = true;
+HODCJ.flags["DJ29550"] = false;
+HODCJ.flags["T2_FEE_WAIVER"] = false;
+HODCJ.flags["T1_VIGNETTE_DECOMMISSIONING_TRANCHE_4"] = false;
+HODCJ.flags["DJ39363_T4"] = false;
+HODCJ.flags["T3_VIGNETTE_DECOMMISSIONING_VIGNETTE_ONLY"] = false;
+HODCJ.flags["booleanSwitch"] = true;
+HODCJ.flags["oocUpdatedCoverSheet"] = false;
+HODCJ.flags["DJ23570"] = false;
+HODCJ.flags["FIXIT_REFERENCE_DATA_CODES_ENABLED"] = false;
+HODCJ.flags["beartrap"] = true;
+HODCJ.flags["oocCopyChanges"] = false;
+HODCJ.flags["pageRefresh"] = true;
+HODCJ.flags["T1_appendixFMChanges"] = false;
+HODCJ.flags["CI_DJ47699"] = true;
+HODCJ.flags["CI_DJ46861"] = true;
+HODCJ.flags["biometricsExemption"] = false;
+HODCJ.flags["T1_financeFamilyRoute"] = false;
+HODCJ.flags["acceptUnvalidatedFWToken"] = false;
+HODCJ.flags["DJ38195"] = false;
+HODCJ.flags["DJ24356"] = false;
+HODCJ.flags["CI_SPRING_RULES_MIGRATOR"] = true;
+HODCJ.flags["canaryMode"] = false;
+HODCJ.flags["CI_SPRING_RULES_CHANGES_2025"] = true;
+HODCJ.flags["generateCoversheetOnDownload"] = true;
+HODCJ.flags["qaPersonSimplification"] = false;
+HODCJ.flags["canBypassEmailVerification"] = false;
+HODCJ.flags["T4_HOMELAND_SERVICE_OPTIONS_TRANCHE3"] = true;
+HODCJ.flags["useReportType"] = false;
+HODCJ.flags["allowMultipleCidDocumentTypes"] = true;
+HODCJ.flags["T1_VIGNETTE_DECOMMISSIONING_TRANCHE_3"] = false;
+HODCJ.flags["T1_VIGNETTE_DECOMMISSIONING_NATIONALITIES"] = true;
+HODCJ.flags["ministerOfReligionGoLive"] = false;
+HODCJ.flags["CI_DJ48263"] = false;
+HODCJ.flags["T2_PAUSE_FAMILY_REUNION"] = true;
+HODCJ.flags["qaV3Integration"] = false;
+HODCJ.flags["T1_DJ46211"] = true;
+HODCJ.flags["T3_SUBMISSION_DECOMMISSIONING"] = false;
+HODCJ.flags["T1_HPI_CAPPING"] = false;
+HODCJ.flags["pdfCoverSheetTranslation"] = false;
+HODCJ.flags["adminCopyEndpoint"] = false;
+HODCJ.flags["updateOOCAdminReviewMerchantCode"] = false;
+HODCJ.flags["includePreviewInExtract"] = false;
+HODCJ.flags["adminReviewDJ21955"] = false;
+HODCJ.flags["DJ24667"] = false;
+HODCJ.flags["Team1_OocVisaMarch27th9AM"] = false;
+HODCJ.flags["T1_VIGNETTE_DECOMMISSIONING_TRANCHE_2"] = true;
+HODCJ.flags["DJ25099"] = false;
+HODCJ.flags["oocFunnel"] = true;
+HODCJ.flags["CI_DJ47534"] = true;
+HODCJ.flags["T4_HOMELAND_SERVICE_OPTIONS_TRANCHE2"] = true;
+HODCJ.flags["CI_ADMINISTRATIVE_REVIEW_MIGRATOR"] = true;
+HODCJ.flags["CI_DJ48059"] = true;
+HODCJ.flags["CI_DJ46067"] = true;
+HODCJ.flags["CI_NATIONALITY_BOTA_UPDATES"] = true;
+
+        document.write('\x3Cscript src="/assets/javascripts/app.js?rW-RJD1bgBezXg9J1tOYiw">\x3C/script>');
+    }
+</script>
+<script>
+    
+</script>
+    <script>
+        $('[lang="ar"]').attr("dir", "rtl")
+    </script>
+</body>
+</html>
+

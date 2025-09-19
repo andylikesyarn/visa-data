@@ -1,0 +1,2013 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" prefix="og: https://ogp.me/ns#">
+  <head><script>/*! For license information please see capture.bundle.js.LICENSE.txt */
+(function(){var __webpack_modules__={469:function(t){t.exports={hasLocalStorage:function(){return"object"==typeof window&&"object"==typeof window.localStorage},KEY_ENABLE_AGENT:"eudaEnableAgent",KEY_AGENT_VERSION:"eudaAgentVersion",KEY_SYNC_LOAD:"eudaSyncLoad",KEY_FORCE_AGENT:"eudaForce",KEY_CLEAR_TEXT:"eudaClearText",KEY_LOADER_VERSION:"eudaLoaderVersion",KEY_EUDA_FAILED:"eudaFailed",KEY_AGENT_MODE:"eudaMode"}},1554:function(t){let e,n,r=!1,i=!1;function o(){return r}t.exports={isInServiceWorker:o,setInServiceWorker:function(){r=!0},setServiceWorkerRegistration:function(t){i=t},unregisterServiceWorker:async function(){console.log("unregister starting in service worker ",o()),await e(),self.registration.unregister().then(function(){return self.clients.matchAll()}).then(function(t){n("reload client tabs"),t.forEach(t=>{t.postMessage({type:"reload"})})}),console.log("unregister done")},setIndexDbFunctionsForServiceWorker:function(t){e=t},setLoggerFunctionsForServiceWorker:function(t){n=t}}},2104:function(t,e,n){var r=n(2104);t.exports=function t(e,n,r){function i(s,a){if(!n[s]){if(!e[s]){var c="function"==typeof _dereq_&&_dereq_;if(!a&&c)return c(s,!0);if(o)return o(s,!0);var l=new Error("Cannot find module '"+s+"'");throw l.code="MODULE_NOT_FOUND",l}var u=n[s]={exports:{}};e[s][0].call(u.exports,function(t){var n=e[s][1][t];return i(n||t)},u,u.exports,t,e,n,r)}return n[s].exports}for(var o="function"==typeof _dereq_&&_dereq_,s=0;s<r.length;s++)i(r[s]);return i}({1:[function(t,e,n){"use strict";e.exports=function(t){var e=t._SomePromiseArray;function n(t){var n=new e(t),r=n.promise();return n.setHowMany(1),n.setUnwrap(),n.init(),r}t.any=function(t){return n(t)},t.prototype.any=function(){return n(this)}}},{}],2:[function(t,e,n){"use strict";var r;try{throw new Error}catch(t){r=t}var i=t("./schedule"),o=t("./queue");function s(){this._customScheduler=!1,this._isTickUsed=!1,this._lateQueue=new o(16),this._normalQueue=new o(16),this._haveDrainedQueues=!1;var t=this;this.drainQueues=function(){t._drainQueues()},this._schedule=i}function a(t,e,n){this._lateQueue.push(t,e,n),this._queueTick()}function c(t,e,n){this._normalQueue.push(t,e,n),this._queueTick()}function l(t){this._normalQueue._pushOne(t),this._queueTick()}function u(t){for(;t.length()>0;)p(t)}function p(t){var e=t.shift();if("function"!=typeof e)e._settlePromises();else{var n=t.shift(),r=t.shift();e.call(n,r)}}s.prototype.setScheduler=function(t){var e=this._schedule;return this._schedule=t,this._customScheduler=!0,e},s.prototype.hasCustomScheduler=function(){return this._customScheduler},s.prototype.haveItemsQueued=function(){return this._isTickUsed||this._haveDrainedQueues},s.prototype.fatalError=function(t,e){e?(process.stderr.write("Fatal "+(t instanceof Error?t.stack:t)+"\n"),process.exit(2)):this.throwLater(t)},s.prototype.throwLater=function(t,e){if(1===arguments.length&&(e=t,t=function(){throw e}),"undefined"!=typeof setTimeout)setTimeout(function(){t(e)},0);else try{this._schedule(function(){t(e)})}catch(t){throw new Error("No async scheduler available\n\n    See http://goo.gl/MqrFmX\n")}},s.prototype.invokeLater=a,s.prototype.invoke=c,s.prototype.settlePromises=l,s.prototype._drainQueues=function(){u(this._normalQueue),this._reset(),this._haveDrainedQueues=!0,u(this._lateQueue)},s.prototype._queueTick=function(){this._isTickUsed||(this._isTickUsed=!0,this._schedule(this.drainQueues))},s.prototype._reset=function(){this._isTickUsed=!1},e.exports=s,e.exports.firstLineError=r},{"./queue":26,"./schedule":29}],3:[function(t,e,n){"use strict";e.exports=function(t,e,n,r){var i=!1,o=function(t,e){this._reject(e)},s=function(t,e){e.promiseRejectionQueued=!0,e.bindingPromise._then(o,o,null,this,t)},a=function(t,e){50397184&this._bitField||this._resolveCallback(e.target)},c=function(t,e){e.promiseRejectionQueued||this._reject(t)};t.prototype.bind=function(o){i||(i=!0,t.prototype._propagateFrom=r.propagateFromFunction(),t.prototype._boundValue=r.boundValueFunction());var l=n(o),u=new t(e);u._propagateFrom(this,1);var p=this._target();if(u._setBoundTo(l),l instanceof t){var f={promiseRejectionQueued:!1,promise:u,target:p,bindingPromise:l};p._then(e,s,void 0,u,f),l._then(a,c,void 0,u,f),u._setOnCancel(l)}else u._resolveCallback(p);return u},t.prototype._setBoundTo=function(t){void 0!==t?(this._bitField=2097152|this._bitField,this._boundTo=t):this._bitField=-2097153&this._bitField},t.prototype._isBound=function(){return!(2097152&~this._bitField)},t.bind=function(e,n){return t.resolve(n).bind(e)}}},{}],4:[function(t,e,n){"use strict";var i;function o(){try{r===s&&(r=i)}catch(t){}return s}void 0!==r&&(i=r);var s=t("./promise")();s.noConflict=o,e.exports=s},{"./promise":22}],5:[function(t,e,n){"use strict";var r=Object.create;if(r){var i=r(null),o=r(null);i[" size"]=o[" size"]=0}e.exports=function(e){var n,r=t("./util"),i=r.canEvaluate;function o(t,n){var i;if(null!=t&&(i=t[n]),"function"!=typeof i){var o="Object "+r.classString(t)+" has no method '"+r.toString(n)+"'";throw new e.TypeError(o)}return i}function s(t){return o(t,this.pop()).apply(t,this)}function a(t){return t[this]}function c(t){var e=+this;return e<0&&(e=Math.max(0,e+t.length)),t[e]}r.isIdentifier,e.prototype.call=function(t){var e=[].slice.call(arguments,1);return e.push(t),this._then(s,void 0,void 0,e,void 0)},e.prototype.get=function(t){var e;if("number"==typeof t)e=c;else if(i){var r=n(t);e=null!==r?r:a}else e=a;return this._then(e,void 0,void 0,t,void 0)}}},{"./util":36}],6:[function(t,e,n){"use strict";e.exports=function(e,n,r,i){var o=t("./util"),s=o.tryCatch,a=o.errorObj,c=e._async;e.prototype.break=e.prototype.cancel=function(){if(!i.cancellation())return this._warn("cancellation is disabled");for(var t=this,e=t;t._isCancellable();){if(!t._cancelBy(e)){e._isFollowing()?e._followee().cancel():e._cancelBranched();break}var n=t._cancellationParent;if(null==n||!n._isCancellable()){t._isFollowing()?t._followee().cancel():t._cancelBranched();break}t._isFollowing()&&t._followee().cancel(),t._setWillBeCancelled(),e=t,t=n}},e.prototype._branchHasCancelled=function(){this._branchesRemainingToCancel--},e.prototype._enoughBranchesHaveCancelled=function(){return void 0===this._branchesRemainingToCancel||this._branchesRemainingToCancel<=0},e.prototype._cancelBy=function(t){return t===this?(this._branchesRemainingToCancel=0,this._invokeOnCancel(),!0):(this._branchHasCancelled(),!!this._enoughBranchesHaveCancelled()&&(this._invokeOnCancel(),!0))},e.prototype._cancelBranched=function(){this._enoughBranchesHaveCancelled()&&this._cancel()},e.prototype._cancel=function(){this._isCancellable()&&(this._setCancelled(),c.invoke(this._cancelPromises,this,void 0))},e.prototype._cancelPromises=function(){this._length()>0&&this._settlePromises()},e.prototype._unsetOnCancel=function(){this._onCancelField=void 0},e.prototype._isCancellable=function(){return this.isPending()&&!this._isCancelled()},e.prototype.isCancellable=function(){return this.isPending()&&!this.isCancelled()},e.prototype._doInvokeOnCancel=function(t,e){if(o.isArray(t))for(var n=0;n<t.length;++n)this._doInvokeOnCancel(t[n],e);else if(void 0!==t)if("function"==typeof t){if(!e){var r=s(t).call(this._boundValue());r===a&&(this._attachExtraTrace(r.e),c.throwLater(r.e))}}else t._resultCancelled(this)},e.prototype._invokeOnCancel=function(){var t=this._onCancel();this._unsetOnCancel(),c.invoke(this._doInvokeOnCancel,this,t)},e.prototype._invokeInternalOnCancel=function(){this._isCancellable()&&(this._doInvokeOnCancel(this._onCancel(),!0),this._unsetOnCancel())},e.prototype._resultCancelled=function(){this.cancel()}}},{"./util":36}],7:[function(t,e,n){"use strict";e.exports=function(e){var n=t("./util"),r=t("./es5").keys,i=n.tryCatch,o=n.errorObj;function s(t,s,a){return function(c){var l=a._boundValue();t:for(var u=0;u<t.length;++u){var p=t[u];if(p===Error||null!=p&&p.prototype instanceof Error){if(c instanceof p)return i(s).call(l,c)}else if("function"==typeof p){var f=i(p).call(l,c);if(f===o)return f;if(f)return i(s).call(l,c)}else if(n.isObject(c)){for(var h=r(p),_=0;_<h.length;++_){var d=h[_];if(p[d]!=c[d])continue t}return i(s).call(l,c)}}return e}}return s}},{"./es5":13,"./util":36}],8:[function(t,e,n){"use strict";e.exports=function(t){var e=!1,n=[];function r(){this._trace=new r.CapturedTrace(o())}function i(){if(e)return new r}function o(){var t=n.length-1;if(t>=0)return n[t]}return t.prototype._promiseCreated=function(){},t.prototype._pushContext=function(){},t.prototype._popContext=function(){return null},t._peekContext=t.prototype._peekContext=function(){},r.prototype._pushContext=function(){void 0!==this._trace&&(this._trace._promiseCreated=null,n.push(this._trace))},r.prototype._popContext=function(){if(void 0!==this._trace){var t=n.pop(),e=t._promiseCreated;return t._promiseCreated=null,e}return null},r.CapturedTrace=null,r.create=i,r.deactivateLongStackTraces=function(){},r.activateLongStackTraces=function(){var n=t.prototype._pushContext,i=t.prototype._popContext,s=t._peekContext,a=t.prototype._peekContext,c=t.prototype._promiseCreated;r.deactivateLongStackTraces=function(){t.prototype._pushContext=n,t.prototype._popContext=i,t._peekContext=s,t.prototype._peekContext=a,t.prototype._promiseCreated=c,e=!1},e=!0,t.prototype._pushContext=r.prototype._pushContext,t.prototype._popContext=r.prototype._popContext,t._peekContext=t.prototype._peekContext=o,t.prototype._promiseCreated=function(){var t=this._peekContext();t&&null==t._promiseCreated&&(t._promiseCreated=this)}},r}},{}],9:[function(t,e,n){"use strict";e.exports=function(e,n,r,i){var o,s,a,c,l=e._async,u=t("./errors").Warning,p=t("./util"),f=t("./es5"),h=p.canAttachTrace,_=/[\\\/]bluebird[\\\/]js[\\\/](release|debug|instrumented)/,d=/\((?:timers\.js):\d+:\d+\)/,v=/[\/<\(](.+?):(\d+):(\d+)\)?\s*$/,y=null,g=null,m=!1,b=!(0==p.env("BLUEBIRD_DEBUG")),E=!(0==p.env("BLUEBIRD_WARNINGS")||!b&&!p.env("BLUEBIRD_WARNINGS")),w=!(0==p.env("BLUEBIRD_LONG_STACK_TRACES")||!b&&!p.env("BLUEBIRD_LONG_STACK_TRACES")),C=0!=p.env("BLUEBIRD_W_FORGOTTEN_RETURN")&&(E||!!p.env("BLUEBIRD_W_FORGOTTEN_RETURN"));!function(){var t=[];function n(){for(var e=0;e<t.length;++e)t[e]._notifyUnhandledRejection();r()}function r(){t.length=0}c=function(e){t.push(e),setTimeout(n,1)},f.defineProperty(e,"_unhandledRejectionCheck",{value:n}),f.defineProperty(e,"_unhandledRejectionClear",{value:r})}(),e.prototype.suppressUnhandledRejections=function(){var t=this._target();t._bitField=-1048577&t._bitField|524288},e.prototype._ensurePossibleRejectionHandled=function(){524288&this._bitField||(this._setRejectionIsUnhandled(),c(this))},e.prototype._notifyUnhandledRejectionIsHandled=function(){tt("rejectionHandled",o,void 0,this)},e.prototype._setReturnedNonUndefined=function(){this._bitField=268435456|this._bitField},e.prototype._returnedNonUndefined=function(){return!!(268435456&this._bitField)},e.prototype._notifyUnhandledRejection=function(){if(this._isRejectionUnhandled()){var t=this._settledValue();this._setUnhandledRejectionIsNotified(),tt("unhandledRejection",s,t,this)}},e.prototype._setUnhandledRejectionIsNotified=function(){this._bitField=262144|this._bitField},e.prototype._unsetUnhandledRejectionIsNotified=function(){this._bitField=-262145&this._bitField},e.prototype._isUnhandledRejectionNotified=function(){return(262144&this._bitField)>0},e.prototype._setRejectionIsUnhandled=function(){this._bitField=1048576|this._bitField},e.prototype._unsetRejectionIsUnhandled=function(){this._bitField=-1048577&this._bitField,this._isUnhandledRejectionNotified()&&(this._unsetUnhandledRejectionIsNotified(),this._notifyUnhandledRejectionIsHandled())},e.prototype._isRejectionUnhandled=function(){return(1048576&this._bitField)>0},e.prototype._warn=function(t,e,n){return q(t,e,n||this)},e.onPossiblyUnhandledRejection=function(t){var n=e._getContext();s=p.contextBind(n,t)},e.onUnhandledRejectionHandled=function(t){var n=e._getContext();o=p.contextBind(n,t)};var k=function(){};e.longStackTraces=function(){if(l.haveItemsQueued()&&!ut.longStackTraces)throw new Error("cannot enable long stack traces after promises have been created\n\n    See http://goo.gl/MqrFmX\n");if(!ut.longStackTraces&&rt()){var t=e.prototype._captureStackTrace,r=e.prototype._attachExtraTrace,i=e.prototype._dereferenceTrace;ut.longStackTraces=!0,k=function(){if(l.haveItemsQueued()&&!ut.longStackTraces)throw new Error("cannot enable long stack traces after promises have been created\n\n    See http://goo.gl/MqrFmX\n");e.prototype._captureStackTrace=t,e.prototype._attachExtraTrace=r,e.prototype._dereferenceTrace=i,n.deactivateLongStackTraces(),ut.longStackTraces=!1},e.prototype._captureStackTrace=U,e.prototype._attachExtraTrace=M,e.prototype._dereferenceTrace=W,n.activateLongStackTraces()}},e.hasLongStackTraces=function(){return ut.longStackTraces&&rt()};var j={unhandledrejection:{before:function(){var t=p.global.onunhandledrejection;return p.global.onunhandledrejection=null,t},after:function(t){p.global.onunhandledrejection=t}},rejectionhandled:{before:function(){var t=p.global.onrejectionhandled;return p.global.onrejectionhandled=null,t},after:function(t){p.global.onrejectionhandled=t}}},F=function(){var t=function(t,e){if(!t)return!p.global.dispatchEvent(e);var n;try{return n=t.before(),!p.global.dispatchEvent(e)}finally{t.after(n)}};try{if("function"==typeof CustomEvent){var e=new CustomEvent("CustomEvent");return p.global.dispatchEvent(e),function(e,n){e=e.toLowerCase();var r=new CustomEvent(e,{detail:n,cancelable:!0});return f.defineProperty(r,"promise",{value:n.promise}),f.defineProperty(r,"reason",{value:n.reason}),t(j[e],r)}}return"function"==typeof Event?(e=new Event("CustomEvent"),p.global.dispatchEvent(e),function(e,n){e=e.toLowerCase();var r=new Event(e,{cancelable:!0});return r.detail=n,f.defineProperty(r,"promise",{value:n.promise}),f.defineProperty(r,"reason",{value:n.reason}),t(j[e],r)}):((e=document.createEvent("CustomEvent")).initCustomEvent("testingtheevent",!1,!0,{}),p.global.dispatchEvent(e),function(e,n){e=e.toLowerCase();var r=document.createEvent("CustomEvent");return r.initCustomEvent(e,!1,!0,n),t(j[e],r)})}catch(t){}return function(){return!1}}(),S=p.isNode?function(){return process.emit.apply(process,arguments)}:p.global?function(t){var e="on"+t.toLowerCase(),n=p.global[e];return!!n&&(n.apply(p.global,[].slice.call(arguments,1)),!0)}:function(){return!1};function A(t,e){return{promise:e}}var T={promiseCreated:A,promiseFulfilled:A,promiseRejected:A,promiseResolved:A,promiseCancelled:A,promiseChained:function(t,e,n){return{promise:e,child:n}},warning:function(t,e){return{warning:e}},unhandledRejection:function(t,e,n){return{reason:e,promise:n}},rejectionHandled:A},x=function(t){var e=!1;try{e=S.apply(null,arguments)}catch(t){l.throwLater(t),e=!0}var n=!1;try{n=F(t,T[t].apply(null,arguments))}catch(t){l.throwLater(t),n=!0}return n||e};function R(){return!1}function P(t,e,n){var r=this;try{t(e,n,function(t){if("function"!=typeof t)throw new TypeError("onCancel must be a function, got: "+p.toString(t));r._attachCancellationCallback(t)})}catch(t){return t}}function O(t){if(!this._isCancellable())return this;var e=this._onCancel();void 0!==e?p.isArray(e)?e.push(t):this._setOnCancel([e,t]):this._setOnCancel(t)}function L(){return this._onCancelField}function V(t){this._onCancelField=t}function N(){this._cancellationParent=void 0,this._onCancelField=void 0}function I(t,e){if(1&e){this._cancellationParent=t;var n=t._branchesRemainingToCancel;void 0===n&&(n=0),t._branchesRemainingToCancel=n+1}2&e&&t._isBound()&&this._setBoundTo(t._boundTo)}function D(t,e){2&e&&t._isBound()&&this._setBoundTo(t._boundTo)}e.config=function(t){if("longStackTraces"in(t=Object(t))&&(t.longStackTraces?e.longStackTraces():!t.longStackTraces&&e.hasLongStackTraces()&&k()),"warnings"in t){var n=t.warnings;ut.warnings=!!n,C=ut.warnings,p.isObject(n)&&"wForgottenReturn"in n&&(C=!!n.wForgottenReturn)}if("cancellation"in t&&t.cancellation&&!ut.cancellation){if(l.haveItemsQueued())throw new Error("cannot enable cancellation after promises are in use");e.prototype._clearCancellationData=N,e.prototype._propagateFrom=I,e.prototype._onCancel=L,e.prototype._setOnCancel=V,e.prototype._attachCancellationCallback=O,e.prototype._execute=P,H=I,ut.cancellation=!0}if("monitoring"in t&&(t.monitoring&&!ut.monitoring?(ut.monitoring=!0,e.prototype._fireEvent=x):!t.monitoring&&ut.monitoring&&(ut.monitoring=!1,e.prototype._fireEvent=R)),"asyncHooks"in t&&p.nodeSupportsAsyncResource){var o=ut.asyncHooks,s=!!t.asyncHooks;o!==s&&(ut.asyncHooks=s,s?r():i())}return e},e.prototype._fireEvent=R,e.prototype._execute=function(t,e,n){try{t(e,n)}catch(t){return t}},e.prototype._onCancel=function(){},e.prototype._setOnCancel=function(t){},e.prototype._attachCancellationCallback=function(t){},e.prototype._captureStackTrace=function(){},e.prototype._attachExtraTrace=function(){},e.prototype._dereferenceTrace=function(){},e.prototype._clearCancellationData=function(){},e.prototype._propagateFrom=function(t,e){};var H=D;function B(){var t=this._boundTo;return void 0!==t&&t instanceof e?t.isFulfilled()?t.value():void 0:t}function U(){this._trace=new ct(this._peekContext())}function M(t,e){if(h(t)){var n=this._trace;if(void 0!==n&&e&&(n=n._parent),void 0!==n)n.attachExtraTrace(t);else if(!t.__stackCleaned__){var r=J(t);p.notEnumerableProp(t,"stack",r.message+"\n"+r.stack.join("\n")),p.notEnumerableProp(t,"__stackCleaned__",!0)}}}function W(){this._trace=void 0}function Y(t,e,n,r,i){if(void 0===t&&null!==e&&C){if(void 0!==i&&i._returnedNonUndefined())return;if(!(65535&r._bitField))return;n&&(n+=" ");var o="",s="";if(e._trace){for(var a=e._trace.stack.split("\n"),c=X(a),l=c.length-1;l>=0;--l){var u=c[l];if(!d.test(u)){var p=u.match(v);p&&(o="at "+p[1]+":"+p[2]+":"+p[3]+" ");break}}if(c.length>0){var f=c[0];for(l=0;l<a.length;++l)if(a[l]===f){l>0&&(s="\n"+a[l-1]);break}}}var h="a promise was created in a "+n+"handler "+o+"but was not returned from it, see http://goo.gl/rRqMUw"+s;r._warn(h,!0,e)}}function G(t,e){var n=t+" is deprecated and will be removed in a future version.";return e&&(n+=" Use "+e+" instead."),q(n)}function q(t,n,r){if(ut.warnings){var i,o=new u(t);if(n)r._attachExtraTrace(o);else if(ut.longStackTraces&&(i=e._peekContext()))i.attachExtraTrace(o);else{var s=J(o);o.stack=s.message+"\n"+s.stack.join("\n")}x("warning",o)||Z(o,"",!0)}}function K(t,e){for(var n=0;n<e.length-1;++n)e[n].push("From previous event:"),e[n]=e[n].join("\n");return n<e.length&&(e[n]=e[n].join("\n")),t+"\n"+e.join("\n")}function $(t){for(var e=0;e<t.length;++e)(0===t[e].length||e+1<t.length&&t[e][0]===t[e+1][0])&&(t.splice(e,1),e--)}function Q(t){for(var e=t[0],n=1;n<t.length;++n){for(var r=t[n],i=e.length-1,o=e[i],s=-1,a=r.length-1;a>=0;--a)if(r[a]===o){s=a;break}for(a=s;a>=0;--a){var c=r[a];if(e[i]!==c)break;e.pop(),i--}e=r}}function X(t){for(var e=[],n=0;n<t.length;++n){var r=t[n],i="    (No stack trace)"===r||y.test(r),o=i&&it(r);i&&!o&&(m&&" "!==r.charAt(0)&&(r="    "+r),e.push(r))}return e}function z(t){for(var e=t.stack.replace(/\s+$/g,"").split("\n"),n=0;n<e.length;++n){var r=e[n];if("    (No stack trace)"===r||y.test(r))break}return n>0&&"SyntaxError"!=t.name&&(e=e.slice(n)),e}function J(t){var e=t.stack,n=t.toString();return e="string"==typeof e&&e.length>0?z(t):["    (No stack trace)"],{message:n,stack:"SyntaxError"==t.name?e:X(e)}}function Z(t,e,n){if("undefined"!=typeof console){var r;if(p.isObject(t)){var i=t.stack;r=e+g(i,t)}else r=e+String(t);"function"==typeof a?a(r,n):"function"!=typeof console.log&&"object"!=typeof console.log||console.log(r)}}function tt(t,e,n,r){var i=!1;try{"function"==typeof e&&(i=!0,"rejectionHandled"===t?e(r):e(n,r))}catch(t){l.throwLater(t)}"unhandledRejection"===t?x(t,n,r)||i||Z(n,"Unhandled rejection "):x(t,r)}function et(t){var e;if("function"==typeof t)e="[function "+(t.name||"anonymous")+"]";else{if(e=t&&"function"==typeof t.toString?t.toString():p.toString(t),/\[object [a-zA-Z0-9$_]+\]/.test(e))try{e=JSON.stringify(t)}catch(t){}0===e.length&&(e="(empty array)")}return"(<"+nt(e)+">, no stack trace)"}function nt(t){var e=41;return t.length<e?t:t.substr(0,e-3)+"..."}function rt(){return"function"==typeof lt}var it=function(){return!1},ot=/[\/<\(]([^:\/]+):(\d+):(?:\d+)\)?\s*$/;function st(t){var e=t.match(ot);if(e)return{fileName:e[1],line:parseInt(e[2],10)}}function at(t,e){if(rt()){for(var n,r,i=(t.stack||"").split("\n"),o=(e.stack||"").split("\n"),s=-1,a=-1,c=0;c<i.length;++c)if(l=st(i[c])){n=l.fileName,s=l.line;break}for(c=0;c<o.length;++c){var l;if(l=st(o[c])){r=l.fileName,a=l.line;break}}s<0||a<0||!n||!r||n!==r||s>=a||(it=function(t){if(_.test(t))return!0;var e=st(t);return!!(e&&e.fileName===n&&s<=e.line&&e.line<=a)})}}function ct(t){this._parent=t,this._promisesCreated=0;var e=this._length=1+(void 0===t?0:t._length);lt(this,ct),e>32&&this.uncycle()}p.inherits(ct,Error),n.CapturedTrace=ct,ct.prototype.uncycle=function(){var t=this._length;if(!(t<2)){for(var e=[],n={},r=0,i=this;void 0!==i;++r)e.push(i),i=i._parent;for(r=(t=this._length=r)-1;r>=0;--r){var o=e[r].stack;void 0===n[o]&&(n[o]=r)}for(r=0;r<t;++r){var s=n[e[r].stack];if(void 0!==s&&s!==r){s>0&&(e[s-1]._parent=void 0,e[s-1]._length=1),e[r]._parent=void 0,e[r]._length=1;var a=r>0?e[r-1]:this;s<t-1?(a._parent=e[s+1],a._parent.uncycle(),a._length=a._parent._length+1):(a._parent=void 0,a._length=1);for(var c=a._length+1,l=r-2;l>=0;--l)e[l]._length=c,c++;return}}}},ct.prototype.attachExtraTrace=function(t){if(!t.__stackCleaned__){this.uncycle();for(var e=J(t),n=e.message,r=[e.stack],i=this;void 0!==i;)r.push(X(i.stack.split("\n"))),i=i._parent;Q(r),$(r),p.notEnumerableProp(t,"stack",K(n,r)),p.notEnumerableProp(t,"__stackCleaned__",!0)}};var lt=function(){var t=/^\s*at\s*/,e=function(t,e){return"string"==typeof t?t:void 0!==e.name&&void 0!==e.message?e.toString():et(e)};if("number"==typeof Error.stackTraceLimit&&"function"==typeof Error.captureStackTrace){Error.stackTraceLimit+=6,y=t,g=e;var n=Error.captureStackTrace;return it=function(t){return _.test(t)},function(t,e){Error.stackTraceLimit+=6,n(t,e),Error.stackTraceLimit-=6}}var r,i=new Error;if("string"==typeof i.stack&&i.stack.split("\n")[0].indexOf("stackDetection@")>=0)return y=/@/,g=e,m=!0,function(t){t.stack=(new Error).stack};try{throw new Error}catch(t){r="stack"in t}return!("stack"in i)&&r&&"number"==typeof Error.stackTraceLimit?(y=t,g=e,function(t){Error.stackTraceLimit+=6;try{throw new Error}catch(e){t.stack=e.stack}Error.stackTraceLimit-=6}):(g=function(t,e){return"string"==typeof t?t:"object"!=typeof e&&"function"!=typeof e||void 0===e.name||void 0===e.message?et(e):e.toString()},null)}();"undefined"!=typeof console&&void 0!==console.warn&&(a=function(t){console.warn(t)},p.isNode&&process.stderr.isTTY?a=function(t,e){var n=e?"[33m":"[31m";console.warn(n+t+"[0m\n")}:p.isNode||"string"!=typeof(new Error).stack||(a=function(t,e){console.warn("%c"+t,e?"color: darkorange":"color: red")}));var ut={warnings:E,longStackTraces:!1,cancellation:!1,monitoring:!1,asyncHooks:!1};return w&&e.longStackTraces(),{asyncHooks:function(){return ut.asyncHooks},longStackTraces:function(){return ut.longStackTraces},warnings:function(){return ut.warnings},cancellation:function(){return ut.cancellation},monitoring:function(){return ut.monitoring},propagateFromFunction:function(){return H},boundValueFunction:function(){return B},checkForgottenReturns:Y,setBounds:at,warn:q,deprecated:G,CapturedTrace:ct,fireDomEvent:F,fireGlobalEvent:S}}},{"./errors":12,"./es5":13,"./util":36}],10:[function(t,e,n){"use strict";e.exports=function(t){function e(){return this.value}function n(){throw this.reason}t.prototype.return=t.prototype.thenReturn=function(n){return n instanceof t&&n.suppressUnhandledRejections(),this._then(e,void 0,void 0,{value:n},void 0)},t.prototype.throw=t.prototype.thenThrow=function(t){return this._then(n,void 0,void 0,{reason:t},void 0)},t.prototype.catchThrow=function(t){if(arguments.length<=1)return this._then(void 0,n,void 0,{reason:t},void 0);var e=arguments[1],r=function(){throw e};return this.caught(t,r)},t.prototype.catchReturn=function(n){if(arguments.length<=1)return n instanceof t&&n.suppressUnhandledRejections(),this._then(void 0,e,void 0,{value:n},void 0);var r=arguments[1];r instanceof t&&r.suppressUnhandledRejections();var i=function(){return r};return this.caught(n,i)}}},{}],11:[function(t,e,n){"use strict";e.exports=function(t,e){var n=t.reduce,r=t.all;function i(){return r(this)}function o(t,r){return n(t,r,e,e)}t.prototype.each=function(t){return n(this,t,e,0)._then(i,void 0,void 0,this,void 0)},t.prototype.mapSeries=function(t){return n(this,t,e,e)},t.each=function(t,r){return n(t,r,e,0)._then(i,void 0,void 0,t,void 0)},t.mapSeries=o}},{}],12:[function(t,e,n){"use strict";var r,i,o=t("./es5"),s=o.freeze,a=t("./util"),c=a.inherits,l=a.notEnumerableProp;function u(t,e){function n(r){if(!(this instanceof n))return new n(r);l(this,"message","string"==typeof r?r:e),l(this,"name",t),Error.captureStackTrace?Error.captureStackTrace(this,this.constructor):Error.call(this)}return c(n,Error),n}var p=u("Warning","warning"),f=u("CancellationError","cancellation error"),h=u("TimeoutError","timeout error"),_=u("AggregateError","aggregate error");try{r=TypeError,i=RangeError}catch(t){r=u("TypeError","type error"),i=u("RangeError","range error")}for(var d="join pop push shift unshift slice filter forEach some every map indexOf lastIndexOf reduce reduceRight sort reverse".split(" "),v=0;v<d.length;++v)"function"==typeof Array.prototype[d[v]]&&(_.prototype[d[v]]=Array.prototype[d[v]]);o.defineProperty(_.prototype,"length",{value:0,configurable:!1,writable:!0,enumerable:!0}),_.prototype.isOperational=!0;var y=0;function g(t){if(!(this instanceof g))return new g(t);l(this,"name","OperationalError"),l(this,"message",t),this.cause=t,this.isOperational=!0,t instanceof Error?(l(this,"message",t.message),l(this,"stack",t.stack)):Error.captureStackTrace&&Error.captureStackTrace(this,this.constructor)}_.prototype.toString=function(){var t=Array(4*y+1).join(" "),e="\n"+t+"AggregateError of:\n";y++,t=Array(4*y+1).join(" ");for(var n=0;n<this.length;++n){for(var r=this[n]===this?"[Circular AggregateError]":this[n]+"",i=r.split("\n"),o=0;o<i.length;++o)i[o]=t+i[o];e+=(r=i.join("\n"))+"\n"}return y--,e},c(g,Error);var m=Error.__BluebirdErrorTypes__;m||(m=s({CancellationError:f,TimeoutError:h,OperationalError:g,RejectionError:g,AggregateError:_}),o.defineProperty(Error,"__BluebirdErrorTypes__",{value:m,writable:!1,enumerable:!1,configurable:!1})),e.exports={Error:Error,TypeError:r,RangeError:i,CancellationError:m.CancellationError,OperationalError:m.OperationalError,TimeoutError:m.TimeoutError,AggregateError:m.AggregateError,Warning:p}},{"./es5":13,"./util":36}],13:[function(t,e,n){var r=function(){"use strict";return void 0===this}();if(r)e.exports={freeze:Object.freeze,defineProperty:Object.defineProperty,getDescriptor:Object.getOwnPropertyDescriptor,keys:Object.keys,names:Object.getOwnPropertyNames,getPrototypeOf:Object.getPrototypeOf,isArray:Array.isArray,isES5:r,propertyIsWritable:function(t,e){var n=Object.getOwnPropertyDescriptor(t,e);return!(n&&!n.writable&&!n.set)}};else{var i={}.hasOwnProperty,o={}.toString,s={}.constructor.prototype,a=function(t){var e=[];for(var n in t)i.call(t,n)&&e.push(n);return e},c=function(t,e){return{value:t[e]}},l=function(t,e,n){return t[e]=n.value,t},u=function(t){return t},p=function(t){try{return Object(t).constructor.prototype}catch(t){return s}},f=function(t){try{return"[object Array]"===o.call(t)}catch(t){return!1}};e.exports={isArray:f,keys:a,names:a,defineProperty:l,getDescriptor:c,freeze:u,getPrototypeOf:p,isES5:r,propertyIsWritable:function(){return!0}}}},{}],14:[function(t,e,n){"use strict";e.exports=function(t,e){var n=t.map;t.prototype.filter=function(t,r){return n(this,t,r,e)},t.filter=function(t,r,i){return n(t,r,i,e)}}},{}],15:[function(t,e,n){"use strict";e.exports=function(e,n,r){var i=t("./util"),o=e.CancellationError,s=i.errorObj,a=t("./catch_filter")(r);function c(t,e,n){this.promise=t,this.type=e,this.handler=n,this.called=!1,this.cancelPromise=null}function l(t){this.finallyHandler=t}function u(t,e){return null!=t.cancelPromise&&(arguments.length>1?t.cancelPromise._reject(e):t.cancelPromise._cancel(),t.cancelPromise=null,!0)}function p(){return h.call(this,this.promise._target()._settledValue())}function f(t){if(!u(this,t))return s.e=t,s}function h(t){var i=this.promise,a=this.handler;if(!this.called){this.called=!0;var c=this.isFinallyHandler()?a.call(i._boundValue()):a.call(i._boundValue(),t);if(c===r)return c;if(void 0!==c){i._setReturnedNonUndefined();var h=n(c,i);if(h instanceof e){if(null!=this.cancelPromise){if(h._isCancelled()){var _=new o("late cancellation observer");return i._attachExtraTrace(_),s.e=_,s}h.isPending()&&h._attachCancellationCallback(new l(this))}return h._then(p,f,void 0,this,void 0)}}}return i.isRejected()?(u(this),s.e=t,s):(u(this),t)}return c.prototype.isFinallyHandler=function(){return 0===this.type},l.prototype._resultCancelled=function(){u(this.finallyHandler)},e.prototype._passThrough=function(t,e,n,r){return"function"!=typeof t?this.then():this._then(n,r,void 0,new c(this,e,t),void 0)},e.prototype.lastly=e.prototype.finally=function(t){return this._passThrough(t,0,h,h)},e.prototype.tap=function(t){return this._passThrough(t,1,h)},e.prototype.tapCatch=function(t){var n=arguments.length;if(1===n)return this._passThrough(t,1,void 0,h);var r,o=new Array(n-1),s=0;for(r=0;r<n-1;++r){var c=arguments[r];if(!i.isObject(c))return e.reject(new TypeError("tapCatch statement predicate: expecting an object but got "+i.classString(c)));o[s++]=c}o.length=s;var l=arguments[r];return this._passThrough(a(o,l,this),1,void 0,h)},c}},{"./catch_filter":7,"./util":36}],16:[function(t,e,n){"use strict";e.exports=function(e,n,r,i,o,s){var a=t("./errors").TypeError,c=t("./util"),l=c.errorObj,u=c.tryCatch,p=[];function f(t,n,r){for(var o=0;o<n.length;++o){r._pushContext();var s=u(n[o])(t);if(r._popContext(),s===l){r._pushContext();var a=e.reject(l.e);return r._popContext(),a}var c=i(s,r);if(c instanceof e)return c}return null}function h(t,n,i,o){if(s.cancellation()){var a=new e(r),c=this._finallyPromise=new e(r);this._promise=a.lastly(function(){return c}),a._captureStackTrace(),a._setOnCancel(this)}else(this._promise=new e(r))._captureStackTrace();this._stack=o,this._generatorFunction=t,this._receiver=n,this._generator=void 0,this._yieldHandlers="function"==typeof i?[i].concat(p):p,this._yieldedPromise=null,this._cancellationPhase=!1}c.inherits(h,o),h.prototype._isResolved=function(){return null===this._promise},h.prototype._cleanup=function(){this._promise=this._generator=null,s.cancellation()&&null!==this._finallyPromise&&(this._finallyPromise._fulfill(),this._finallyPromise=null)},h.prototype._promiseCancelled=function(){if(!this._isResolved()){var t;if(void 0!==this._generator.return)this._promise._pushContext(),t=u(this._generator.return).call(this._generator,void 0),this._promise._popContext();else{var n=new e.CancellationError("generator .return() sentinel");e.coroutine.returnSentinel=n,this._promise._attachExtraTrace(n),this._promise._pushContext(),t=u(this._generator.throw).call(this._generator,n),this._promise._popContext()}this._cancellationPhase=!0,this._yieldedPromise=null,this._continue(t)}},h.prototype._promiseFulfilled=function(t){this._yieldedPromise=null,this._promise._pushContext();var e=u(this._generator.next).call(this._generator,t);this._promise._popContext(),this._continue(e)},h.prototype._promiseRejected=function(t){this._yieldedPromise=null,this._promise._attachExtraTrace(t),this._promise._pushContext();var e=u(this._generator.throw).call(this._generator,t);this._promise._popContext(),this._continue(e)},h.prototype._resultCancelled=function(){if(this._yieldedPromise instanceof e){var t=this._yieldedPromise;this._yieldedPromise=null,t.cancel()}},h.prototype.promise=function(){return this._promise},h.prototype._run=function(){this._generator=this._generatorFunction.call(this._receiver),this._receiver=this._generatorFunction=void 0,this._promiseFulfilled(void 0)},h.prototype._continue=function(t){var n=this._promise;if(t===l)return this._cleanup(),this._cancellationPhase?n.cancel():n._rejectCallback(t.e,!1);var r=t.value;if(!0===t.done)return this._cleanup(),this._cancellationPhase?n.cancel():n._resolveCallback(r);var o=i(r,this._promise);if(o instanceof e||null!==(o=f(o,this._yieldHandlers,this._promise))){var s=(o=o._target())._bitField;50397184&s?33554432&s?e._async.invoke(this._promiseFulfilled,this,o._value()):16777216&s?e._async.invoke(this._promiseRejected,this,o._reason()):this._promiseCancelled():(this._yieldedPromise=o,o._proxy(this,null))}else this._promiseRejected(new a("A value %s was yielded that could not be treated as a promise\n\n    See http://goo.gl/MqrFmX\n\n".replace("%s",String(r))+"From coroutine:\n"+this._stack.split("\n").slice(1,-7).join("\n")))},e.coroutine=function(t,e){if("function"!=typeof t)throw new a("generatorFunction must be a function\n\n    See http://goo.gl/MqrFmX\n");var n=Object(e).yieldHandler,r=h,i=(new Error).stack;return function(){var e=t.apply(this,arguments),o=new r(void 0,void 0,n,i),s=o.promise();return o._generator=e,o._promiseFulfilled(void 0),s}},e.coroutine.addYieldHandler=function(t){if("function"!=typeof t)throw new a("expecting a function but got "+c.classString(t));p.push(t)},e.spawn=function(t){if(s.deprecated("Promise.spawn()","Promise.coroutine()"),"function"!=typeof t)return n("generatorFunction must be a function\n\n    See http://goo.gl/MqrFmX\n");var r=new h(t,this),i=r.promise();return r._run(e.spawn),i}}},{"./errors":12,"./util":36}],17:[function(t,e,n){"use strict";e.exports=function(e,n,r,i,o){var s=t("./util");s.canEvaluate,s.tryCatch,s.errorObj,e.join=function(){var t,e=arguments.length-1;e>0&&"function"==typeof arguments[e]&&(t=arguments[e]);var r=[].slice.call(arguments);t&&r.pop();var i=new n(r).promise();return void 0!==t?i.spread(t):i}}},{"./util":36}],18:[function(t,e,n){"use strict";e.exports=function(e,n,r,i,o,s){var a=t("./util"),c=a.tryCatch,l=a.errorObj,u=e._async;function p(t,n,r,i){this.constructor$(t),this._promise._captureStackTrace();var s=e._getContext();if(this._callback=a.contextBind(s,n),this._preservedValues=i===o?new Array(this.length()):null,this._limit=r,this._inFlight=0,this._queue=[],u.invoke(this._asyncInit,this,void 0),a.isArray(t))for(var c=0;c<t.length;++c){var l=t[c];l instanceof e&&l.suppressUnhandledRejections()}}function f(t,n,i,o){if("function"!=typeof n)return r("expecting a function but got "+a.classString(n));var s=0;if(void 0!==i){if("object"!=typeof i||null===i)return e.reject(new TypeError("options argument must be an object but it is "+a.classString(i)));if("number"!=typeof i.concurrency)return e.reject(new TypeError("'concurrency' must be a number but it is "+a.classString(i.concurrency)));s=i.concurrency}return new p(t,n,s="number"==typeof s&&isFinite(s)&&s>=1?s:0,o).promise()}a.inherits(p,n),p.prototype._asyncInit=function(){this._init$(void 0,-2)},p.prototype._init=function(){},p.prototype._promiseFulfilled=function(t,n){var r=this._values,o=this.length(),a=this._preservedValues,u=this._limit;if(n<0){if(r[n=-1*n-1]=t,u>=1&&(this._inFlight--,this._drainQueue(),this._isResolved()))return!0}else{if(u>=1&&this._inFlight>=u)return r[n]=t,this._queue.push(n),!1;null!==a&&(a[n]=t);var p=this._promise,f=this._callback,h=p._boundValue();p._pushContext();var _=c(f).call(h,t,n,o),d=p._popContext();if(s.checkForgottenReturns(_,d,null!==a?"Promise.filter":"Promise.map",p),_===l)return this._reject(_.e),!0;var v=i(_,this._promise);if(v instanceof e){var y=(v=v._target())._bitField;if(!(50397184&y))return u>=1&&this._inFlight++,r[n]=v,v._proxy(this,-1*(n+1)),!1;if(!(33554432&y))return 16777216&y?(this._reject(v._reason()),!0):(this._cancel(),!0);_=v._value()}r[n]=_}return++this._totalResolved>=o&&(null!==a?this._filter(r,a):this._resolve(r),!0)},p.prototype._drainQueue=function(){for(var t=this._queue,e=this._limit,n=this._values;t.length>0&&this._inFlight<e;){if(this._isResolved())return;var r=t.pop();this._promiseFulfilled(n[r],r)}},p.prototype._filter=function(t,e){for(var n=e.length,r=new Array(n),i=0,o=0;o<n;++o)t[o]&&(r[i++]=e[o]);r.length=i,this._resolve(r)},p.prototype.preservedValues=function(){return this._preservedValues},e.prototype.map=function(t,e){return f(this,t,e,null)},e.map=function(t,e,n,r){return f(t,e,n,r)}}},{"./util":36}],19:[function(t,e,n){"use strict";e.exports=function(e,n,r,i,o){var s=t("./util"),a=s.tryCatch;e.method=function(t){if("function"!=typeof t)throw new e.TypeError("expecting a function but got "+s.classString(t));return function(){var r=new e(n);r._captureStackTrace(),r._pushContext();var i=a(t).apply(this,arguments),s=r._popContext();return o.checkForgottenReturns(i,s,"Promise.method",r),r._resolveFromSyncValue(i),r}},e.attempt=e.try=function(t){if("function"!=typeof t)return i("expecting a function but got "+s.classString(t));var r,c=new e(n);if(c._captureStackTrace(),c._pushContext(),arguments.length>1){o.deprecated("calling Promise.try with more than 1 argument");var l=arguments[1],u=arguments[2];r=s.isArray(l)?a(t).apply(u,l):a(t).call(u,l)}else r=a(t)();var p=c._popContext();return o.checkForgottenReturns(r,p,"Promise.try",c),c._resolveFromSyncValue(r),c},e.prototype._resolveFromSyncValue=function(t){t===s.errorObj?this._rejectCallback(t.e,!1):this._resolveCallback(t,!0)}}},{"./util":36}],20:[function(t,e,n){"use strict";var r=t("./util"),i=r.maybeWrapAsError,o=t("./errors").OperationalError,s=t("./es5");function a(t){return t instanceof Error&&s.getPrototypeOf(t)===Error.prototype}var c=/^(?:name|message|stack|cause)$/;function l(t){var e;if(a(t)){(e=new o(t)).name=t.name,e.message=t.message,e.stack=t.stack;for(var n=s.keys(t),i=0;i<n.length;++i){var l=n[i];c.test(l)||(e[l]=t[l])}return e}return r.markAsOriginatingFromRejection(t),t}function u(t,e){return function(n,r){if(null!==t){if(n){var o=l(i(n));t._attachExtraTrace(o),t._reject(o)}else if(e){var s=[].slice.call(arguments,1);t._fulfill(s)}else t._fulfill(r);t=null}}}e.exports=u},{"./errors":12,"./es5":13,"./util":36}],21:[function(t,e,n){"use strict";e.exports=function(e){var n=t("./util"),r=e._async,i=n.tryCatch,o=n.errorObj;function s(t,e){var s=this;if(!n.isArray(t))return a.call(s,t,e);var c=i(e).apply(s._boundValue(),[null].concat(t));c===o&&r.throwLater(c.e)}function a(t,e){var n=this._boundValue(),s=void 0===t?i(e).call(n,null):i(e).call(n,null,t);s===o&&r.throwLater(s.e)}function c(t,e){var n=this;if(!t){var s=new Error(t+"");s.cause=t,t=s}var a=i(e).call(n._boundValue(),t);a===o&&r.throwLater(a.e)}e.prototype.asCallback=e.prototype.nodeify=function(t,e){if("function"==typeof t){var n=a;void 0!==e&&Object(e).spread&&(n=s),this._then(n,c,void 0,this,t)}return this}}},{"./util":36}],22:[function(t,e,n){"use strict";e.exports=function(){var n=function(){return new b("circular promise resolution chain\n\n    See http://goo.gl/MqrFmX\n")},r=function(){return new N.PromiseInspection(this._target())},i=function(t){return N.reject(new b(t))};function o(){}var s={},a=t("./util");a.setReflectHandler(r);var c=function(){var t=process.domain;return void 0===t?null:t},l=function(){return null},u=function(){return{domain:c(),async:null}},p=a.isNode&&a.nodeSupportsAsyncResource?t("async_hooks").AsyncResource:null,f=function(){return{domain:c(),async:new p("Bluebird::Promise")}},h=a.isNode?u:l;a.notEnumerableProp(N,"_getContext",h);var _=function(){h=f,a.notEnumerableProp(N,"_getContext",f)},d=function(){h=u,a.notEnumerableProp(N,"_getContext",u)},v=t("./es5"),y=t("./async"),g=new y;v.defineProperty(N,"_async",{value:g});var m=t("./errors"),b=N.TypeError=m.TypeError;N.RangeError=m.RangeError;var E=N.CancellationError=m.CancellationError;N.TimeoutError=m.TimeoutError,N.OperationalError=m.OperationalError,N.RejectionError=m.OperationalError,N.AggregateError=m.AggregateError;var w=function(){},C={},k={},j=t("./thenables")(N,w),F=t("./promise_array")(N,w,j,i,o),S=t("./context")(N),A=S.create,T=t("./debuggability")(N,S,_,d),x=(T.CapturedTrace,t("./finally")(N,j,k)),R=t("./catch_filter")(k),P=t("./nodeback"),O=a.errorObj,L=a.tryCatch;function V(t,e){if(null==t||t.constructor!==N)throw new b("the promise constructor cannot be invoked directly\n\n    See http://goo.gl/MqrFmX\n");if("function"!=typeof e)throw new b("expecting a function but got "+a.classString(e))}function N(t){t!==w&&V(this,t),this._bitField=0,this._fulfillmentHandler0=void 0,this._rejectionHandler0=void 0,this._promise0=void 0,this._receiver0=void 0,this._resolveFromExecutor(t),this._promiseCreated(),this._fireEvent("promiseCreated",this)}function I(t){this.promise._resolveCallback(t)}function D(t){this.promise._rejectCallback(t,!1)}function H(t){var e=new N(w);e._fulfillmentHandler0=t,e._rejectionHandler0=t,e._promise0=t,e._receiver0=t}return N.prototype.toString=function(){return"[object Promise]"},N.prototype.caught=N.prototype.catch=function(t){var e=arguments.length;if(e>1){var n,r=new Array(e-1),o=0;for(n=0;n<e-1;++n){var s=arguments[n];if(!a.isObject(s))return i("Catch statement predicate: expecting an object but got "+a.classString(s));r[o++]=s}if(r.length=o,"function"!=typeof(t=arguments[n]))throw new b("The last argument to .catch() must be a function, got "+a.toString(t));return this.then(void 0,R(r,t,this))}return this.then(void 0,t)},N.prototype.reflect=function(){return this._then(r,r,void 0,this,void 0)},N.prototype.then=function(t,e){if(T.warnings()&&arguments.length>0&&"function"!=typeof t&&"function"!=typeof e){var n=".then() only accepts functions but was passed: "+a.classString(t);arguments.length>1&&(n+=", "+a.classString(e)),this._warn(n)}return this._then(t,e,void 0,void 0,void 0)},N.prototype.done=function(t,e){this._then(t,e,void 0,void 0,void 0)._setIsFinal()},N.prototype.spread=function(t){return"function"!=typeof t?i("expecting a function but got "+a.classString(t)):this.all()._then(t,void 0,void 0,C,void 0)},N.prototype.toJSON=function(){var t={isFulfilled:!1,isRejected:!1,fulfillmentValue:void 0,rejectionReason:void 0};return this.isFulfilled()?(t.fulfillmentValue=this.value(),t.isFulfilled=!0):this.isRejected()&&(t.rejectionReason=this.reason(),t.isRejected=!0),t},N.prototype.all=function(){return arguments.length>0&&this._warn(".all() was passed arguments but it does not take any"),new F(this).promise()},N.prototype.error=function(t){return this.caught(a.originatesFromRejection,t)},N.getNewLibraryCopy=e.exports,N.is=function(t){return t instanceof N},N.fromNode=N.fromCallback=function(t){var e=new N(w);e._captureStackTrace();var n=arguments.length>1&&!!Object(arguments[1]).multiArgs,r=L(t)(P(e,n));return r===O&&e._rejectCallback(r.e,!0),e._isFateSealed()||e._setAsyncGuaranteed(),e},N.all=function(t){return new F(t).promise()},N.cast=function(t){var e=j(t);return e instanceof N||((e=new N(w))._captureStackTrace(),e._setFulfilled(),e._rejectionHandler0=t),e},N.resolve=N.fulfilled=N.cast,N.reject=N.rejected=function(t){var e=new N(w);return e._captureStackTrace(),e._rejectCallback(t,!0),e},N.setScheduler=function(t){if("function"!=typeof t)throw new b("expecting a function but got "+a.classString(t));return g.setScheduler(t)},N.prototype._then=function(t,e,n,r,i){var o=void 0!==i,s=o?i:new N(w),c=this._target(),l=c._bitField;o||(s._propagateFrom(this,3),s._captureStackTrace(),void 0===r&&2097152&this._bitField&&(r=50397184&l?this._boundValue():c===this?void 0:this._boundTo),this._fireEvent("promiseChained",this,s));var u=h();if(50397184&l){var p,f,_=c._settlePromiseCtx;33554432&l?(f=c._rejectionHandler0,p=t):16777216&l?(f=c._fulfillmentHandler0,p=e,c._unsetRejectionIsUnhandled()):(_=c._settlePromiseLateCancellationObserver,f=new E("late cancellation observer"),c._attachExtraTrace(f),p=e),g.invoke(_,c,{handler:a.contextBind(u,p),promise:s,receiver:r,value:f})}else c._addCallbacks(t,e,s,r,u);return s},N.prototype._length=function(){return 65535&this._bitField},N.prototype._isFateSealed=function(){return!!(117506048&this._bitField)},N.prototype._isFollowing=function(){return!(67108864&~this._bitField)},N.prototype._setLength=function(t){this._bitField=-65536&this._bitField|65535&t},N.prototype._setFulfilled=function(){this._bitField=33554432|this._bitField,this._fireEvent("promiseFulfilled",this)},N.prototype._setRejected=function(){this._bitField=16777216|this._bitField,this._fireEvent("promiseRejected",this)},N.prototype._setFollowing=function(){this._bitField=67108864|this._bitField,this._fireEvent("promiseResolved",this)},N.prototype._setIsFinal=function(){this._bitField=4194304|this._bitField},N.prototype._isFinal=function(){return(4194304&this._bitField)>0},N.prototype._unsetCancelled=function(){this._bitField=-65537&this._bitField},N.prototype._setCancelled=function(){this._bitField=65536|this._bitField,this._fireEvent("promiseCancelled",this)},N.prototype._setWillBeCancelled=function(){this._bitField=8388608|this._bitField},N.prototype._setAsyncGuaranteed=function(){if(!g.hasCustomScheduler()){var t=this._bitField;this._bitField=t|(536870912&t)>>2^134217728}},N.prototype._setNoAsyncGuarantee=function(){this._bitField=-134217729&this._bitField|536870912},N.prototype._receiverAt=function(t){var e=0===t?this._receiver0:this[4*t-4+3];if(e!==s)return void 0===e&&this._isBound()?this._boundValue():e},N.prototype._promiseAt=function(t){return this[4*t-4+2]},N.prototype._fulfillmentHandlerAt=function(t){return this[4*t-4+0]},N.prototype._rejectionHandlerAt=function(t){return this[4*t-4+1]},N.prototype._boundValue=function(){},N.prototype._migrateCallback0=function(t){t._bitField;var e=t._fulfillmentHandler0,n=t._rejectionHandler0,r=t._promise0,i=t._receiverAt(0);void 0===i&&(i=s),this._addCallbacks(e,n,r,i,null)},N.prototype._migrateCallbackAt=function(t,e){var n=t._fulfillmentHandlerAt(e),r=t._rejectionHandlerAt(e),i=t._promiseAt(e),o=t._receiverAt(e);void 0===o&&(o=s),this._addCallbacks(n,r,i,o,null)},N.prototype._addCallbacks=function(t,e,n,r,i){var o=this._length();if(o>=65531&&(o=0,this._setLength(0)),0===o)this._promise0=n,this._receiver0=r,"function"==typeof t&&(this._fulfillmentHandler0=a.contextBind(i,t)),"function"==typeof e&&(this._rejectionHandler0=a.contextBind(i,e));else{var s=4*o-4;this[s+2]=n,this[s+3]=r,"function"==typeof t&&(this[s+0]=a.contextBind(i,t)),"function"==typeof e&&(this[s+1]=a.contextBind(i,e))}return this._setLength(o+1),o},N.prototype._proxy=function(t,e){this._addCallbacks(void 0,void 0,e,t,null)},N.prototype._resolveCallback=function(t,e){if(!(117506048&this._bitField)){if(t===this)return this._rejectCallback(n(),!1);var r=j(t,this);if(!(r instanceof N))return this._fulfill(t);e&&this._propagateFrom(r,2);var i=r._target();if(i!==this){var o=i._bitField;if(50397184&o)if(33554432&o)this._fulfill(i._value());else if(16777216&o)this._reject(i._reason());else{var s=new E("late cancellation observer");i._attachExtraTrace(s),this._reject(s)}else{var a=this._length();a>0&&i._migrateCallback0(this);for(var c=1;c<a;++c)i._migrateCallbackAt(this,c);this._setFollowing(),this._setLength(0),this._setFollowee(r)}}else this._reject(n())}},N.prototype._rejectCallback=function(t,e,n){var r=a.ensureErrorObject(t),i=r===t;if(!i&&!n&&T.warnings()){var o="a promise was rejected with a non-error: "+a.classString(t);this._warn(o,!0)}this._attachExtraTrace(r,!!e&&i),this._reject(t)},N.prototype._resolveFromExecutor=function(t){if(t!==w){var e=this;this._captureStackTrace(),this._pushContext();var n=!0,r=this._execute(t,function(t){e._resolveCallback(t)},function(t){e._rejectCallback(t,n)});n=!1,this._popContext(),void 0!==r&&e._rejectCallback(r,!0)}},N.prototype._settlePromiseFromHandler=function(t,e,n,r){var i=r._bitField;if(!(65536&i)){var o;r._pushContext(),e===C?n&&"number"==typeof n.length?o=L(t).apply(this._boundValue(),n):(o=O).e=new b("cannot .spread() a non-array: "+a.classString(n)):o=L(t).call(e,n);var s=r._popContext();65536&(i=r._bitField)||(o===k?r._reject(n):o===O?r._rejectCallback(o.e,!1):(T.checkForgottenReturns(o,s,"",r,this),r._resolveCallback(o)))}},N.prototype._target=function(){for(var t=this;t._isFollowing();)t=t._followee();return t},N.prototype._followee=function(){return this._rejectionHandler0},N.prototype._setFollowee=function(t){this._rejectionHandler0=t},N.prototype._settlePromise=function(t,e,n,i){var s=t instanceof N,a=this._bitField,c=!!(134217728&a);65536&a?(s&&t._invokeInternalOnCancel(),n instanceof x&&n.isFinallyHandler()?(n.cancelPromise=t,L(e).call(n,i)===O&&t._reject(O.e)):e===r?t._fulfill(r.call(n)):n instanceof o?n._promiseCancelled(t):s||t instanceof F?t._cancel():n.cancel()):"function"==typeof e?s?(c&&t._setAsyncGuaranteed(),this._settlePromiseFromHandler(e,n,i,t)):e.call(n,i,t):n instanceof o?n._isResolved()||(33554432&a?n._promiseFulfilled(i,t):n._promiseRejected(i,t)):s&&(c&&t._setAsyncGuaranteed(),33554432&a?t._fulfill(i):t._reject(i))},N.prototype._settlePromiseLateCancellationObserver=function(t){var e=t.handler,n=t.promise,r=t.receiver,i=t.value;"function"==typeof e?n instanceof N?this._settlePromiseFromHandler(e,r,i,n):e.call(r,i,n):n instanceof N&&n._reject(i)},N.prototype._settlePromiseCtx=function(t){this._settlePromise(t.promise,t.handler,t.receiver,t.value)},N.prototype._settlePromise0=function(t,e,n){var r=this._promise0,i=this._receiverAt(0);this._promise0=void 0,this._receiver0=void 0,this._settlePromise(r,t,i,e)},N.prototype._clearCallbackDataAtIndex=function(t){var e=4*t-4;this[e+2]=this[e+3]=this[e+0]=this[e+1]=void 0},N.prototype._fulfill=function(t){var e=this._bitField;if(!((117506048&e)>>>16)){if(t===this){var r=n();return this._attachExtraTrace(r),this._reject(r)}this._setFulfilled(),this._rejectionHandler0=t,(65535&e)>0&&(134217728&e?this._settlePromises():g.settlePromises(this),this._dereferenceTrace())}},N.prototype._reject=function(t){var e=this._bitField;if(!((117506048&e)>>>16)){if(this._setRejected(),this._fulfillmentHandler0=t,this._isFinal())return g.fatalError(t,a.isNode);(65535&e)>0?g.settlePromises(this):this._ensurePossibleRejectionHandled()}},N.prototype._fulfillPromises=function(t,e){for(var n=1;n<t;n++){var r=this._fulfillmentHandlerAt(n),i=this._promiseAt(n),o=this._receiverAt(n);this._clearCallbackDataAtIndex(n),this._settlePromise(i,r,o,e)}},N.prototype._rejectPromises=function(t,e){for(var n=1;n<t;n++){var r=this._rejectionHandlerAt(n),i=this._promiseAt(n),o=this._receiverAt(n);this._clearCallbackDataAtIndex(n),this._settlePromise(i,r,o,e)}},N.prototype._settlePromises=function(){var t=this._bitField,e=65535&t;if(e>0){if(16842752&t){var n=this._fulfillmentHandler0;this._settlePromise0(this._rejectionHandler0,n,t),this._rejectPromises(e,n)}else{var r=this._rejectionHandler0;this._settlePromise0(this._fulfillmentHandler0,r,t),this._fulfillPromises(e,r)}this._setLength(0)}this._clearCancellationData()},N.prototype._settledValue=function(){var t=this._bitField;return 33554432&t?this._rejectionHandler0:16777216&t?this._fulfillmentHandler0:void 0},"undefined"!=typeof Symbol&&Symbol.toStringTag&&v.defineProperty(N.prototype,Symbol.toStringTag,{get:function(){return"Object"}}),N.defer=N.pending=function(){return T.deprecated("Promise.defer","new Promise"),{promise:new N(w),resolve:I,reject:D}},a.notEnumerableProp(N,"_makeSelfResolutionError",n),t("./method")(N,w,j,i,T),t("./bind")(N,w,j,T),t("./cancel")(N,F,i,T),t("./direct_resolve")(N),t("./synchronous_inspection")(N),t("./join")(N,F,j,w,g),N.Promise=N,N.version="3.7.2",t("./call_get.js")(N),t("./generators.js")(N,i,w,j,o,T),t("./map.js")(N,F,i,j,w,T),t("./nodeify.js")(N),t("./promisify.js")(N,w),t("./props.js")(N,F,j,i),t("./race.js")(N,w,j,i),t("./reduce.js")(N,F,i,j,w,T),t("./settle.js")(N,F,T),t("./some.js")(N,F,i),t("./timers.js")(N,w,T),t("./using.js")(N,i,j,A,w,T),t("./any.js")(N),t("./each.js")(N,w),t("./filter.js")(N,w),a.toFastProperties(N),a.toFastProperties(N.prototype),H({a:1}),H({b:2}),H({c:3}),H(1),H(function(){}),H(void 0),H(!1),H(new N(w)),T.setBounds(y.firstLineError,a.lastLineError),N}},{"./any.js":1,"./async":2,"./bind":3,"./call_get.js":5,"./cancel":6,"./catch_filter":7,"./context":8,"./debuggability":9,"./direct_resolve":10,"./each.js":11,"./errors":12,"./es5":13,"./filter.js":14,"./finally":15,"./generators.js":16,"./join":17,"./map.js":18,"./method":19,"./nodeback":20,"./nodeify.js":21,"./promise_array":23,"./promisify.js":24,"./props.js":25,"./race.js":27,"./reduce.js":28,"./settle.js":30,"./some.js":31,"./synchronous_inspection":32,"./thenables":33,"./timers.js":34,"./using.js":35,"./util":36,async_hooks:void 0}],23:[function(t,e,n){"use strict";e.exports=function(e,n,r,i,o){var s=t("./util");function a(t){switch(t){case-2:return[];case-3:return{};case-6:return new Map}}function c(t){var r=this._promise=new e(n);t instanceof e&&(r._propagateFrom(t,3),t.suppressUnhandledRejections()),r._setOnCancel(this),this._values=t,this._length=0,this._totalResolved=0,this._init(void 0,-2)}return s.isArray,s.inherits(c,o),c.prototype.length=function(){return this._length},c.prototype.promise=function(){return this._promise},c.prototype._init=function t(n,o){var c=r(this._values,this._promise);if(c instanceof e){var l=(c=c._target())._bitField;if(this._values=c,!(50397184&l))return this._promise._setAsyncGuaranteed(),c._then(t,this._reject,void 0,this,o);if(!(33554432&l))return 16777216&l?this._reject(c._reason()):this._cancel();c=c._value()}if(null!==(c=s.asArray(c)))0!==c.length?this._iterate(c):-5===o?this._resolveEmptyArray():this._resolve(a(o));else{var u=i("expecting an array or an iterable object but got "+s.classString(c)).reason();this._promise._rejectCallback(u,!1)}},c.prototype._iterate=function(t){var n=this.getActualLength(t.length);this._length=n,this._values=this.shouldCopyValues()?new Array(n):this._values;for(var i=this._promise,o=!1,s=null,a=0;a<n;++a){var c=r(t[a],i);s=c instanceof e?(c=c._target())._bitField:null,o?null!==s&&c.suppressUnhandledRejections():null!==s?50397184&s?o=33554432&s?this._promiseFulfilled(c._value(),a):16777216&s?this._promiseRejected(c._reason(),a):this._promiseCancelled(a):(c._proxy(this,a),this._values[a]=c):o=this._promiseFulfilled(c,a)}o||i._setAsyncGuaranteed()},c.prototype._isResolved=function(){return null===this._values},c.prototype._resolve=function(t){this._values=null,this._promise._fulfill(t)},c.prototype._cancel=function(){!this._isResolved()&&this._promise._isCancellable()&&(this._values=null,this._promise._cancel())},c.prototype._reject=function(t){this._values=null,this._promise._rejectCallback(t,!1)},c.prototype._promiseFulfilled=function(t,e){return this._values[e]=t,++this._totalResolved>=this._length&&(this._resolve(this._values),!0)},c.prototype._promiseCancelled=function(){return this._cancel(),!0},c.prototype._promiseRejected=function(t){return this._totalResolved++,this._reject(t),!0},c.prototype._resultCancelled=function(){if(!this._isResolved()){var t=this._values;if(this._cancel(),t instanceof e)t.cancel();else for(var n=0;n<t.length;++n)t[n]instanceof e&&t[n].cancel()}},c.prototype.shouldCopyValues=function(){return!0},c.prototype.getActualLength=function(t){return t},c}},{"./util":36}],24:[function(t,e,n){"use strict";e.exports=function(e,n){var r={},i=t("./util"),o=t("./nodeback"),s=i.withAppended,a=i.maybeWrapAsError,c=i.canEvaluate,l=t("./errors").TypeError,u="Async",p={__isPromisified__:!0},f=new RegExp("^(?:"+["arity","length","name","arguments","caller","callee","prototype","__isPromisified__"].join("|")+")$"),h=function(t){return i.isIdentifier(t)&&"_"!==t.charAt(0)&&"constructor"!==t};function _(t){return!f.test(t)}function d(t){try{return!0===t.__isPromisified__}catch(t){return!1}}function v(t,e,n){var r=i.getDataPropertyOrDefault(t,e+n,p);return!!r&&d(r)}function y(t,e,n){for(var r=0;r<t.length;r+=2){var i=t[r];if(n.test(i))for(var o=i.replace(n,""),s=0;s<t.length;s+=2)if(t[s]===o)throw new l("Cannot promisify an API that has normal methods with '%s'-suffix\n\n    See http://goo.gl/MqrFmX\n".replace("%s",e))}}function g(t,e,n,r){for(var o=i.inheritedDataKeys(t),s=[],a=0;a<o.length;++a){var c=o[a],l=t[c],u=r===h||h(c,l,t);"function"!=typeof l||d(l)||v(t,c,e)||!r(c,l,t,u)||s.push(c,l)}return y(s,e,n),s}var m,b=function(t){return t.replace(/([$])/,"\\$")};function E(t,c,l,u,p,f){var h=function(){return this}(),_=t;function d(){var i=c;c===r&&(i=this);var l=new e(n);l._captureStackTrace();var u="string"==typeof _&&this!==h?this[_]:t,p=o(l,f);try{u.apply(i,s(arguments,p))}catch(t){l._rejectCallback(a(t),!0,!0)}return l._isFateSealed()||l._setAsyncGuaranteed(),l}return"string"==typeof _&&(t=u),i.notEnumerableProp(d,"__isPromisified__",!0),d}var w=c?m:E;function C(t,e,n,o,s){for(var a=new RegExp(b(e)+"$"),c=g(t,e,a,n),l=0,u=c.length;l<u;l+=2){var p=c[l],f=c[l+1],h=p+e;if(o===w)t[h]=w(p,r,p,f,e,s);else{var _=o(f,function(){return w(p,r,p,f,e,s)});i.notEnumerableProp(_,"__isPromisified__",!0),t[h]=_}}return i.toFastProperties(t),t}function k(t,e,n){return w(t,e,void 0,t,null,n)}e.promisify=function(t,e){if("function"!=typeof t)throw new l("expecting a function but got "+i.classString(t));if(d(t))return t;var n=k(t,void 0===(e=Object(e)).context?r:e.context,!!e.multiArgs);return i.copyDescriptors(t,n,_),n},e.promisifyAll=function(t,e){if("function"!=typeof t&&"object"!=typeof t)throw new l("the target of promisifyAll must be an object or a function\n\n    See http://goo.gl/MqrFmX\n");var n=!!(e=Object(e)).multiArgs,r=e.suffix;"string"!=typeof r&&(r=u);var o=e.filter;"function"!=typeof o&&(o=h);var s=e.promisifier;if("function"!=typeof s&&(s=w),!i.isIdentifier(r))throw new RangeError("suffix must be a valid identifier\n\n    See http://goo.gl/MqrFmX\n");for(var a=i.inheritedDataKeys(t),c=0;c<a.length;++c){var p=t[a[c]];"constructor"!==a[c]&&i.isClass(p)&&(C(p.prototype,r,o,s,n),C(p,r,o,s,n))}return C(t,r,o,s,n)}}},{"./errors":12,"./nodeback":20,"./util":36}],25:[function(t,e,n){"use strict";e.exports=function(e,n,r,i){var o,s=t("./util"),a=s.isObject,c=t("./es5");"function"==typeof Map&&(o=Map);var l=function(){var t=0,e=0;function n(n,r){this[t]=n,this[t+e]=r,t++}return function(r){e=r.size,t=0;var i=new Array(2*r.size);return r.forEach(n,i),i}}(),u=function(t){for(var e=new o,n=t.length/2|0,r=0;r<n;++r){var i=t[n+r],s=t[r];e.set(i,s)}return e};function p(t){var e,n=!1;if(void 0!==o&&t instanceof o)e=l(t),n=!0;else{var r=c.keys(t),i=r.length;e=new Array(2*i);for(var s=0;s<i;++s){var a=r[s];e[s]=t[a],e[s+i]=a}}this.constructor$(e),this._isMap=n,this._init$(void 0,n?-6:-3)}function f(t){var n,o=r(t);return a(o)?(n=o instanceof e?o._then(e.props,void 0,void 0,void 0,void 0):new p(o).promise(),o instanceof e&&n._propagateFrom(o,2),n):i("cannot await properties of a non-object\n\n    See http://goo.gl/MqrFmX\n")}s.inherits(p,n),p.prototype._init=function(){},p.prototype._promiseFulfilled=function(t,e){if(this._values[e]=t,++this._totalResolved>=this._length){var n;if(this._isMap)n=u(this._values);else{n={};for(var r=this.length(),i=0,o=this.length();i<o;++i)n[this._values[i+r]]=this._values[i]}return this._resolve(n),!0}return!1},p.prototype.shouldCopyValues=function(){return!1},p.prototype.getActualLength=function(t){return t>>1},e.prototype.props=function(){return f(this)},e.props=function(t){return f(t)}}},{"./es5":13,"./util":36}],26:[function(t,e,n){"use strict";function r(t,e,n,r,i){for(var o=0;o<i;++o)n[o+r]=t[o+e],t[o+e]=void 0}function i(t){this._capacity=t,this._length=0,this._front=0}i.prototype._willBeOverCapacity=function(t){return this._capacity<t},i.prototype._pushOne=function(t){var e=this.length();this._checkCapacity(e+1),this[this._front+e&this._capacity-1]=t,this._length=e+1},i.prototype.push=function(t,e,n){var r=this.length()+3;if(this._willBeOverCapacity(r))return this._pushOne(t),this._pushOne(e),void this._pushOne(n);var i=this._front+r-3;this._checkCapacity(r);var o=this._capacity-1;this[i+0&o]=t,this[i+1&o]=e,this[i+2&o]=n,this._length=r},i.prototype.shift=function(){var t=this._front,e=this[t];return this[t]=void 0,this._front=t+1&this._capacity-1,this._length--,e},i.prototype.length=function(){return this._length},i.prototype._checkCapacity=function(t){this._capacity<t&&this._resizeTo(this._capacity<<1)},i.prototype._resizeTo=function(t){var e=this._capacity;this._capacity=t,r(this,0,this,e,this._front+this._length&e-1)},e.exports=i},{}],27:[function(t,e,n){"use strict";e.exports=function(e,n,r,i){var o=t("./util"),s=function(t){return t.then(function(e){return a(e,t)})};function a(t,a){var c=r(t);if(c instanceof e)return s(c);if(null===(t=o.asArray(t)))return i("expecting an array or an iterable object but got "+o.classString(t));var l=new e(n);void 0!==a&&l._propagateFrom(a,3);for(var u=l._fulfill,p=l._reject,f=0,h=t.length;f<h;++f){var _=t[f];(void 0!==_||f in t)&&e.cast(_)._then(u,p,void 0,l,null)}return l}e.race=function(t){return a(t,void 0)},e.prototype.race=function(){return a(this,void 0)}}},{"./util":36}],28:[function(t,e,n){"use strict";e.exports=function(e,n,r,i,o,s){var a=t("./util"),c=a.tryCatch;function l(t,n,r,i){this.constructor$(t);var s=e._getContext();this._fn=a.contextBind(s,n),void 0!==r&&(r=e.resolve(r))._attachCancellationCallback(this),this._initialValue=r,this._currentCancellable=null,this._eachValues=i===o?Array(this._length):0===i?null:void 0,this._promise._captureStackTrace(),this._init$(void 0,-5)}function u(t,e){this.isFulfilled()?e._resolve(t):e._reject(t)}function p(t,e,n,i){return"function"!=typeof e?r("expecting a function but got "+a.classString(e)):new l(t,e,n,i).promise()}function f(t){this.accum=t,this.array._gotAccum(t);var n=i(this.value,this.array._promise);return n instanceof e?(this.array._currentCancellable=n,n._then(h,void 0,void 0,this,void 0)):h.call(this,n)}function h(t){var n,r=this.array,i=r._promise,o=c(r._fn);i._pushContext(),(n=void 0!==r._eachValues?o.call(i._boundValue(),t,this.index,this.length):o.call(i._boundValue(),this.accum,t,this.index,this.length))instanceof e&&(r._currentCancellable=n);var a=i._popContext();return s.checkForgottenReturns(n,a,void 0!==r._eachValues?"Promise.each":"Promise.reduce",i),n}a.inherits(l,n),l.prototype._gotAccum=function(t){void 0!==this._eachValues&&null!==this._eachValues&&t!==o&&this._eachValues.push(t)},l.prototype._eachComplete=function(t){return null!==this._eachValues&&this._eachValues.push(t),this._eachValues},l.prototype._init=function(){},l.prototype._resolveEmptyArray=function(){this._resolve(void 0!==this._eachValues?this._eachValues:this._initialValue)},l.prototype.shouldCopyValues=function(){return!1},l.prototype._resolve=function(t){this._promise._resolveCallback(t),this._values=null},l.prototype._resultCancelled=function(t){if(t===this._initialValue)return this._cancel();this._isResolved()||(this._resultCancelled$(),this._currentCancellable instanceof e&&this._currentCancellable.cancel(),this._initialValue instanceof e&&this._initialValue.cancel())},l.prototype._iterate=function(t){var n,r;this._values=t;var i=t.length;void 0!==this._initialValue?(n=this._initialValue,r=0):(n=e.resolve(t[0]),r=1),this._currentCancellable=n;for(var o=r;o<i;++o){var s=t[o];s instanceof e&&s.suppressUnhandledRejections()}if(!n.isRejected())for(;r<i;++r){var a={accum:null,value:t[r],index:r,length:i,array:this};n=n._then(f,void 0,void 0,a,void 0),127&r||n._setNoAsyncGuarantee()}void 0!==this._eachValues&&(n=n._then(this._eachComplete,void 0,void 0,this,void 0)),n._then(u,u,void 0,n,this)},e.prototype.reduce=function(t,e){return p(this,t,e,null)},e.reduce=function(t,e,n,r){return p(t,e,n,r)}}},{"./util":36}],29:[function(t,e,r){"use strict";var i,o=t("./util"),s=function(){throw new Error("No async scheduler available\n\n    See http://goo.gl/MqrFmX\n")},a=o.getNativePromise();if(o.isNode&&"undefined"==typeof MutationObserver){var c=n.g.setImmediate,l=process.nextTick;i=o.isRecentNode?function(t){c.call(n.g,t)}:function(t){l.call(process,t)}}else if("function"==typeof a&&"function"==typeof a.resolve){var u=a.resolve();i=function(t){u.then(t)}}else i="undefined"==typeof MutationObserver||"undefined"!=typeof window&&window.navigator&&(window.navigator.standalone||window.cordova)||!("classList"in document.documentElement)?"undefined"!=typeof setImmediate?function(t){setImmediate(t)}:"undefined"!=typeof setTimeout?function(t){setTimeout(t,0)}:s:function(){var t=document.createElement("div"),e={attributes:!0},n=!1,r=document.createElement("div");new MutationObserver(function(){t.classList.toggle("foo"),n=!1}).observe(r,e);var i=function(){n||(n=!0,r.classList.toggle("foo"))};return function(n){var r=new MutationObserver(function(){r.disconnect(),n()});r.observe(t,e),i()}}();e.exports=i},{"./util":36}],30:[function(t,e,n){"use strict";e.exports=function(e,n,r){var i=e.PromiseInspection;function o(t){this.constructor$(t)}t("./util").inherits(o,n),o.prototype._promiseResolved=function(t,e){return this._values[t]=e,++this._totalResolved>=this._length&&(this._resolve(this._values),!0)},o.prototype._promiseFulfilled=function(t,e){var n=new i;return n._bitField=33554432,n._settledValueField=t,this._promiseResolved(e,n)},o.prototype._promiseRejected=function(t,e){var n=new i;return n._bitField=16777216,n._settledValueField=t,this._promiseResolved(e,n)},e.settle=function(t){return r.deprecated(".settle()",".reflect()"),new o(t).promise()},e.allSettled=function(t){return new o(t).promise()},e.prototype.settle=function(){return e.settle(this)}}},{"./util":36}],31:[function(t,e,n){"use strict";e.exports=function(e,n,r){var i=t("./util"),o=t("./errors").RangeError,s=t("./errors").AggregateError,a=i.isArray,c={};function l(t){this.constructor$(t),this._howMany=0,this._unwrap=!1,this._initialized=!1}function u(t,e){if((0|e)!==e||e<0)return r("expecting a positive integer\n\n    See http://goo.gl/MqrFmX\n");var n=new l(t),i=n.promise();return n.setHowMany(e),n.init(),i}i.inherits(l,n),l.prototype._init=function(){if(this._initialized)if(0!==this._howMany){this._init$(void 0,-5);var t=a(this._values);!this._isResolved()&&t&&this._howMany>this._canPossiblyFulfill()&&this._reject(this._getRangeError(this.length()))}else this._resolve([])},l.prototype.init=function(){this._initialized=!0,this._init()},l.prototype.setUnwrap=function(){this._unwrap=!0},l.prototype.howMany=function(){return this._howMany},l.prototype.setHowMany=function(t){this._howMany=t},l.prototype._promiseFulfilled=function(t){return this._addFulfilled(t),this._fulfilled()===this.howMany()&&(this._values.length=this.howMany(),1===this.howMany()&&this._unwrap?this._resolve(this._values[0]):this._resolve(this._values),!0)},l.prototype._promiseRejected=function(t){return this._addRejected(t),this._checkOutcome()},l.prototype._promiseCancelled=function(){return this._values instanceof e||null==this._values?this._cancel():(this._addRejected(c),this._checkOutcome())},l.prototype._checkOutcome=function(){if(this.howMany()>this._canPossiblyFulfill()){for(var t=new s,e=this.length();e<this._values.length;++e)this._values[e]!==c&&t.push(this._values[e]);return t.length>0?this._reject(t):this._cancel(),!0}return!1},l.prototype._fulfilled=function(){return this._totalResolved},l.prototype._rejected=function(){return this._values.length-this.length()},l.prototype._addRejected=function(t){this._values.push(t)},l.prototype._addFulfilled=function(t){this._values[this._totalResolved++]=t},l.prototype._canPossiblyFulfill=function(){return this.length()-this._rejected()},l.prototype._getRangeError=function(t){var e="Input array must contain at least "+this._howMany+" items but contains only "+t+" items";return new o(e)},l.prototype._resolveEmptyArray=function(){this._reject(this._getRangeError(0))},e.some=function(t,e){return u(t,e)},e.prototype.some=function(t){return u(this,t)},e._SomePromiseArray=l}},{"./errors":12,"./util":36}],32:[function(t,e,n){"use strict";e.exports=function(t){function e(t){void 0!==t?(t=t._target(),this._bitField=t._bitField,this._settledValueField=t._isFateSealed()?t._settledValue():void 0):(this._bitField=0,this._settledValueField=void 0)}e.prototype._settledValue=function(){return this._settledValueField};var n=e.prototype.value=function(){if(!this.isFulfilled())throw new TypeError("cannot get fulfillment value of a non-fulfilled promise\n\n    See http://goo.gl/MqrFmX\n");return this._settledValue()},r=e.prototype.error=e.prototype.reason=function(){if(!this.isRejected())throw new TypeError("cannot get rejection reason of a non-rejected promise\n\n    See http://goo.gl/MqrFmX\n");return this._settledValue()},i=e.prototype.isFulfilled=function(){return!!(33554432&this._bitField)},o=e.prototype.isRejected=function(){return!!(16777216&this._bitField)},s=e.prototype.isPending=function(){return!(50397184&this._bitField)},a=e.prototype.isResolved=function(){return!!(50331648&this._bitField)};e.prototype.isCancelled=function(){return!!(8454144&this._bitField)},t.prototype.__isCancelled=function(){return!(65536&~this._bitField)},t.prototype._isCancelled=function(){return this._target().__isCancelled()},t.prototype.isCancelled=function(){return!!(8454144&this._target()._bitField)},t.prototype.isPending=function(){return s.call(this._target())},t.prototype.isRejected=function(){return o.call(this._target())},t.prototype.isFulfilled=function(){return i.call(this._target())},t.prototype.isResolved=function(){return a.call(this._target())},t.prototype.value=function(){return n.call(this._target())},t.prototype.reason=function(){var t=this._target();return t._unsetRejectionIsUnhandled(),r.call(t)},t.prototype._value=function(){return this._settledValue()},t.prototype._reason=function(){return this._unsetRejectionIsUnhandled(),this._settledValue()},t.PromiseInspection=e}},{}],33:[function(t,e,n){"use strict";e.exports=function(e,n){var r=t("./util"),i=r.errorObj,o=r.isObject;function s(t,r){if(o(t)){if(t instanceof e)return t;var s=c(t);if(s===i){r&&r._pushContext();var a=e.reject(s.e);return r&&r._popContext(),a}if("function"==typeof s)return u(t)?(a=new e(n),t._then(a._fulfill,a._reject,void 0,a,null),a):p(t,s,r)}return t}function a(t){return t.then}function c(t){try{return a(t)}catch(t){return i.e=t,i}}var l={}.hasOwnProperty;function u(t){try{return l.call(t,"_promise0")}catch(t){return!1}}function p(t,o,s){var a=new e(n),c=a;s&&s._pushContext(),a._captureStackTrace(),s&&s._popContext();var l=!0,u=r.tryCatch(o).call(t,p,f);function p(t){a&&(a._resolveCallback(t),a=null)}function f(t){a&&(a._rejectCallback(t,l,!0),a=null)}return l=!1,a&&u===i&&(a._rejectCallback(u.e,!0,!0),a=null),c}return s}},{"./util":36}],34:[function(t,e,n){"use strict";e.exports=function(e,n,r){var i=t("./util"),o=e.TimeoutError;function s(t){this.handle=t}s.prototype._resultCancelled=function(){clearTimeout(this.handle)};var a=function(t){return c(+this).thenReturn(t)},c=e.delay=function(t,i){var o,c;return void 0!==i?(o=e.resolve(i)._then(a,null,null,t,void 0),r.cancellation()&&i instanceof e&&o._setOnCancel(i)):(o=new e(n),c=setTimeout(function(){o._fulfill()},+t),r.cancellation()&&o._setOnCancel(new s(c)),o._captureStackTrace()),o._setAsyncGuaranteed(),o};e.prototype.delay=function(t){return c(t,this)};var l=function(t,e,n){var r;r="string"!=typeof e?e instanceof Error?e:new o("operation timed out"):new o(e),i.markAsOriginatingFromRejection(r),t._attachExtraTrace(r),t._reject(r),null!=n&&n.cancel()};function u(t){return clearTimeout(this.handle),t}function p(t){throw clearTimeout(this.handle),t}e.prototype.timeout=function(t,e){var n,i;t=+t;var o=new s(setTimeout(function(){n.isPending()&&l(n,e,i)},t));return r.cancellation()?(i=this.then(),(n=i._then(u,p,void 0,o,void 0))._setOnCancel(o)):n=this._then(u,p,void 0,o,void 0),n}}},{"./util":36}],35:[function(t,e,n){"use strict";e.exports=function(e,n,r,i,o,s){var a=t("./util"),c=t("./errors").TypeError,l=t("./util").inherits,u=a.errorObj,p=a.tryCatch,f={};function h(t){setTimeout(function(){throw t},0)}function _(t){var e=r(t);return e!==t&&"function"==typeof t._isDisposable&&"function"==typeof t._getDisposer&&t._isDisposable()&&e._setDisposable(t._getDisposer()),e}function d(t,n){var i=0,s=t.length,a=new e(o);function c(){if(i>=s)return a._fulfill();var o=_(t[i++]);if(o instanceof e&&o._isDisposable()){try{o=r(o._getDisposer().tryDispose(n),t.promise)}catch(t){return h(t)}if(o instanceof e)return o._then(c,h,null,null,null)}c()}return c(),a}function v(t,e,n){this._data=t,this._promise=e,this._context=n}function y(t,e,n){this.constructor$(t,e,n)}function g(t){return v.isDisposer(t)?(this.resources[this.index]._setDisposable(t),t.promise()):t}function m(t){this.length=t,this.promise=null,this[t-1]=null}v.prototype.data=function(){return this._data},v.prototype.promise=function(){return this._promise},v.prototype.resource=function(){return this.promise().isFulfilled()?this.promise().value():f},v.prototype.tryDispose=function(t){var e=this.resource(),n=this._context;void 0!==n&&n._pushContext();var r=e!==f?this.doDispose(e,t):null;return void 0!==n&&n._popContext(),this._promise._unsetDisposable(),this._data=null,r},v.isDisposer=function(t){return null!=t&&"function"==typeof t.resource&&"function"==typeof t.tryDispose},l(y,v),y.prototype.doDispose=function(t,e){return this.data().call(t,t,e)},m.prototype._resultCancelled=function(){for(var t=this.length,n=0;n<t;++n){var r=this[n];r instanceof e&&r.cancel()}},e.using=function(){var t=arguments.length;if(t<2)return n("you must pass at least 2 arguments to Promise.using");var i,o=arguments[t-1];if("function"!=typeof o)return n("expecting a function but got "+a.classString(o));var c=!0;2===t&&Array.isArray(arguments[0])?(t=(i=arguments[0]).length,c=!1):(i=arguments,t--);for(var l=new m(t),f=0;f<t;++f){var h=i[f];if(v.isDisposer(h)){var _=h;(h=h.promise())._setDisposable(_)}else{var y=r(h);y instanceof e&&(h=y._then(g,null,null,{resources:l,index:f},void 0))}l[f]=h}var b=new Array(l.length);for(f=0;f<b.length;++f)b[f]=e.resolve(l[f]).reflect();var E=e.all(b).then(function(t){for(var e=0;e<t.length;++e){var n=t[e];if(n.isRejected())return u.e=n.error(),u;if(!n.isFulfilled())return void E.cancel();t[e]=n.value()}w._pushContext(),o=p(o);var r=c?o.apply(void 0,t):o(t),i=w._popContext();return s.checkForgottenReturns(r,i,"Promise.using",w),r}),w=E.lastly(function(){var t=new e.PromiseInspection(E);return d(l,t)});return l.promise=w,w._setOnCancel(l),w},e.prototype._setDisposable=function(t){this._bitField=131072|this._bitField,this._disposer=t},e.prototype._isDisposable=function(){return(131072&this._bitField)>0},e.prototype._getDisposer=function(){return this._disposer},e.prototype._unsetDisposable=function(){this._bitField=-131073&this._bitField,this._disposer=void 0},e.prototype.disposer=function(t){if("function"==typeof t)return new y(t,this,i());throw new c}}},{"./errors":12,"./util":36}],36:[function(t,e,i){"use strict";var o,s=t("./es5"),a="undefined"==typeof navigator,c={e:{}},l="undefined"!=typeof self?self:"undefined"!=typeof window?window:void 0!==n.g?n.g:void 0!==this?this:null;function u(){try{var t=o;return o=null,t.apply(this,arguments)}catch(t){return c.e=t,c}}function p(t){return o=t,u}var f=function(t,e){var n={}.hasOwnProperty;function r(){for(var r in this.constructor=t,this.constructor$=e,e.prototype)n.call(e.prototype,r)&&"$"!==r.charAt(r.length-1)&&(this[r+"$"]=e.prototype[r])}return r.prototype=e.prototype,t.prototype=new r,t.prototype};function h(t){return null==t||!0===t||!1===t||"string"==typeof t||"number"==typeof t}function _(t){return"function"==typeof t||"object"==typeof t&&null!==t}function d(t){return h(t)?new Error(S(t)):t}function v(t,e){var n,r=t.length,i=new Array(r+1);for(n=0;n<r;++n)i[n]=t[n];return i[n]=e,i}function y(t,e,n){if(!s.isES5)return{}.hasOwnProperty.call(t,e)?t[e]:void 0;var r=Object.getOwnPropertyDescriptor(t,e);return null!=r?null==r.get&&null==r.set?r.value:n:void 0}function g(t,e,n){if(h(t))return t;var r={value:n,configurable:!0,enumerable:!1,writable:!0};return s.defineProperty(t,e,r),t}function m(t){throw t}var b=function(){var t=[Array.prototype,Object.prototype,Function.prototype],e=function(e){for(var n=0;n<t.length;++n)if(t[n]===e)return!0;return!1};if(s.isES5){var n=Object.getOwnPropertyNames;return function(t){for(var r=[],i=Object.create(null);null!=t&&!e(t);){var o;try{o=n(t)}catch(t){return r}for(var a=0;a<o.length;++a){var c=o[a];if(!i[c]){i[c]=!0;var l=Object.getOwnPropertyDescriptor(t,c);null!=l&&null==l.get&&null==l.set&&r.push(c)}}t=s.getPrototypeOf(t)}return r}}var r={}.hasOwnProperty;return function(n){if(e(n))return[];var i=[];t:for(var o in n)if(r.call(n,o))i.push(o);else{for(var s=0;s<t.length;++s)if(r.call(t[s],o))continue t;i.push(o)}return i}}(),E=/this\s*\.\s*\S+\s*=/;function w(t){try{if("function"==typeof t){var e=s.names(t.prototype),n=s.isES5&&e.length>1,r=e.length>0&&!(1===e.length&&"constructor"===e[0]),i=E.test(t+"")&&s.names(t).length>0;if(n||r||i)return!0}return!1}catch(t){return!1}}function C(t){function e(){}e.prototype=t;var n=new e;function r(){return typeof n.foo}return r(),r(),t}var k=/^[a-z$_][a-z$_0-9]*$/i;function j(t){return k.test(t)}function F(t,e,n){for(var r=new Array(t),i=0;i<t;++i)r[i]=e+i+n;return r}function S(t){try{return t+""}catch(t){return"[no string representation]"}}function A(t){return t instanceof Error||null!==t&&"object"==typeof t&&"string"==typeof t.message&&"string"==typeof t.name}function T(t){try{g(t,"isOperational",!0)}catch(t){}}function x(t){return null!=t&&(t instanceof Error.__BluebirdErrorTypes__.OperationalError||!0===t.isOperational)}function R(t){return A(t)&&s.propertyIsWritable(t,"stack")}var P="stack"in new Error?function(t){return R(t)?t:new Error(S(t))}:function(t){if(R(t))return t;try{throw new Error(S(t))}catch(t){return t}};function O(t){return{}.toString.call(t)}function L(t,e,n){for(var r=s.names(t),i=0;i<r.length;++i){var o=r[i];if(n(o))try{s.defineProperty(e,o,s.getDescriptor(t,o))}catch(t){}}}var V=function(t){return s.isArray(t)?t:null};if("undefined"!=typeof Symbol&&Symbol.iterator){var N="function"==typeof Array.from?function(t){return Array.from(t)}:function(t){for(var e,n=[],r=t[Symbol.iterator]();!(e=r.next()).done;)n.push(e.value);return n};V=function(t){return s.isArray(t)?t:null!=t&&"function"==typeof t[Symbol.iterator]?N(t):null}}var I,D="undefined"!=typeof process&&"[object process]"===O(process).toLowerCase(),H="undefined"!=typeof process&&void 0!==process.env;function B(t){return H?process.env[t]:void 0}function U(){if("function"==typeof r)try{if("[object Promise]"===O(new r(function(){})))return r}catch(t){}}function M(t,e){if(null===t||"function"!=typeof e||e===I)return e;null!==t.domain&&(e=t.domain.bind(e));var n=t.async;if(null!==n){var r=e;e=function(){var t=new Array(2).concat([].slice.call(arguments));return t[0]=r,t[1]=this,n.runInAsyncScope.apply(n,t)}}return e}var W,Y={setReflectHandler:function(t){I=t},isClass:w,isIdentifier:j,inheritedDataKeys:b,getDataPropertyOrDefault:y,thrower:m,isArray:s.isArray,asArray:V,notEnumerableProp:g,isPrimitive:h,isObject:_,isError:A,canEvaluate:a,errorObj:c,tryCatch:p,inherits:f,withAppended:v,maybeWrapAsError:d,toFastProperties:C,filledRange:F,toString:S,canAttachTrace:R,ensureErrorObject:P,originatesFromRejection:x,markAsOriginatingFromRejection:T,classString:O,copyDescriptors:L,isNode:D,hasEnvVariables:H,env:B,global:l,getNativePromise:U,contextBind:M};Y.isRecentNode=Y.isNode&&(process.versions&&process.versions.node?W=process.versions.node.split(".").map(Number):process.version&&(W=process.version.split(".").map(Number)),0===W[0]&&W[1]>10||W[0]>0),Y.nodeSupportsAsyncResource=Y.isNode&&function(){var e=!1;try{e="function"==typeof t("async_hooks").AsyncResource.prototype.runInAsyncScope}catch(t){e=!1}return e}(),Y.isNode&&Y.toFastProperties(process);try{throw new Error}catch(t){Y.lastLineError=t}e.exports=Y},{"./es5":13,async_hooks:void 0}]},{},[4])(4),"undefined"!=typeof window&&null!==window?window.P=window.Promise:"undefined"!=typeof self&&null!==self&&(self.P=self.Promise)}},__webpack_module_cache__={};function __webpack_require__(t){var e=__webpack_module_cache__[t];if(void 0!==e)return e.exports;var n=__webpack_module_cache__[t]={exports:{}};return __webpack_modules__[t](n,n.exports,__webpack_require__),n.exports}__webpack_require__.g=function(){if("object"==typeof globalThis)return globalThis;try{return this||new Function("return this")()}catch(t){if("object"==typeof window)return window}}();var Promise=__webpack_require__(2104);const{KEY_FORCE_AGENT:KEY_FORCE_AGENT,KEY_AGENT_VERSION:KEY_AGENT_VERSION,KEY_ENABLE_AGENT:KEY_ENABLE_AGENT,KEY_SYNC_LOAD:KEY_SYNC_LOAD,KEY_LOADER_VERSION:KEY_LOADER_VERSION,KEY_EUDA_FAILED:KEY_EUDA_FAILED,KEY_AGENT_MODE:KEY_AGENT_MODE}=__webpack_require__(469),{setServiceWorkerRegistration:setServiceWorkerRegistration}=__webpack_require__(1554);(function(){let registerSWStarted=!1;const resourceBasePath="/678c37f1-fcea-354f-853d-32b794d02404",csmBasePath="/4359d65e-dd82-3237-8c34-3c0c315503df",getVersionIntervalSeconds="300",loaderVersion="1.1";localStorage.setItem(KEY_LOADER_VERSION,loaderVersion);const serviceWorkerUrl=`${resourceBasePath}/eudaapi/get-script/serviceworker`;let attempt=0,enableAgent=!1,syncLoad=!1,oldAgentVersion=!1,newAgentVersion=!1,agentVersion=!1,forceAgent=getBooleanFromLocalStorage(KEY_FORCE_AGENT),agentLoaded=!1;function getBooleanFromLocalStorage(t){return"true"===getFromLocalStorage(t)}function getFromLocalStorage(t){return localStorage.getItem(t)}function loader(){let t=3e4;parseInt(getVersionIntervalSeconds)>0&&(t=1e3*getVersionIntervalSeconds),captureConfig(),init().then(()=>{"serviceWorker"in navigator&&navigator.serviceWorker.addEventListener("message",function(t){"reload"===t.data.type&&location.reload()}),setTimeout(loader,t)}).catch(e=>{if(attempt<3)setTimeout(loader,t);else{const t=Math.floor(Date.now()/1e3)+604800;localStorage.setItem(KEY_EUDA_FAILED,t.toString())}attempt++})}function captureConfig(t){enableAgent=getBooleanFromLocalStorage(KEY_ENABLE_AGENT),syncLoad=getBooleanFromLocalStorage(KEY_SYNC_LOAD),agentVersion=getFromLocalStorage(KEY_AGENT_VERSION),forceAgent=getBooleanFromLocalStorage(KEY_FORCE_AGENT),oldAgentVersion=agentVersion,t&&(enableAgent=t.enableAgent,syncLoad=t.syncLoad,newAgentVersion=t.agentVersion,agentVersion=newAgentVersion,controlServiceWorker(newAgentVersion).then(()=>{}),localStorage.setItem(KEY_AGENT_VERSION,agentVersion),localStorage.setItem(KEY_ENABLE_AGENT,enableAgent),localStorage.setItem(KEY_SYNC_LOAD,syncLoad))}function init(){const t=getFromLocalStorage(KEY_EUDA_FAILED);if(!(null!==t&&Date.now()-Number(t)<=0))return localStorage.removeItem(KEY_EUDA_FAILED),new Promise(async(t,e)=>{syncLoad&&enableAgent?loadAgentCode().then(()=>loadConfigFromServer().then(()=>t()).catch(t=>e(t))).catch(t=>e(t)):loadConfigFromServer().then(()=>isAgentRequired()?loadAgentCode().then(()=>t()).catch(t=>e(t)):t()).catch(t=>e(t))})}function loadConfigFromServer(){return new Promise(async(t,e)=>{try{const n=await fetch(`${csmBasePath}/eudaapi/version`,{method:"POST",headers:{Accept:"application/json","Content-Type":"application/json"},body:JSON.stringify({location:location.href})});if(n.status>=400)return e(new Error("Bad response from server"));return captureConfig(await n.json()),t()}catch(t){return e(t)}})}function isAgentRequired(){return!!forceAgent||enableAgent}function loadAgentCodeAsync(t){return new Promise((e,n)=>{let r=0,i=setInterval(()=>{r++;let o=document.getElementsByTagName("head")[0];if(o){clearInterval(i);let n=document.createElement("script");return n.src=t,o.appendChild(n),agentLoaded=!0,e()}if(r>10)return clearInterval(i),console.info("couldn't load script no Head present"),n(new Error("couldn't load script no Head present"))},10)})}function loadAgentCodeSync(url){return new Promise((resolve,reject)=>{let xhr=new XMLHttpRequest;xhr.onreadystatechange=function(){if(this.readyState)return 200===this.status?(eval(xhr.responseText),agentLoaded=!0,resolve()):reject(new Error(`request returned status ${this.status}`))},xhr.open("GET",url,!1),xhr.send()})}function loadAgentCode(){return new Promise((t,e)=>{if(agentLoaded)return t();let n=`${resourceBasePath}/eudaapi/get-script/euda?ver=${agentVersion}`;const r=getFromLocalStorage(KEY_AGENT_MODE);r&&(n+=`&mode=${encodeURIComponent(r)}`);(syncLoad?loadAgentCodeSync:loadAgentCodeAsync)(n).then(()=>t()).catch(t=>e(t))})}function compareAgentVersions(t){if(!oldAgentVersion)return!0;if(!t)return!1;return oldAgentVersion.substring(0,oldAgentVersion.lastIndexOf("."))<t.substring(0,t.lastIndexOf("."))}function registerServiceWorker(){return new Promise((t,e)=>{const n=setTimeout(()=>{e(new Error("service worker registration time out"))},3e4),r=agentVersion.substring(0,agentVersion.lastIndexOf("."));navigator.serviceWorker.register(`${serviceWorkerUrl}?v=${r}`,{scope:"/"}).then(e=>(setServiceWorkerRegistration(e),clearTimeout(n),console.log("service worker registered with scope: ",e),t())).catch(t=>(clearTimeout(n),e(new Error(`service worker register failed: ${t}`))))})}function handleRegisterSW(t,e){registerServiceWorker().then(()=>(console.log("service worker ready"),navigator.serviceWorker.ready.then(t=>{t.active&&t.active.postMessage({type:"FORCE_AGENT_VALUE",forceAgent:forceAgent})}).catch(t=>{console.warn("Failed to send force agent value to service worker:",t)}),registerSWStarted=!1,t())).catch(t=>(registerSWStarted=!1,e(t)))}function controlServiceWorker(t){if(registerSWStarted)return;let e=compareAgentVersions(t);return new Promise((t,n)=>{registerSWStarted=!0,navigator.serviceWorker.getRegistration("/").then(r=>r&&r.active?(console.log("service worker already registered"),r.active.postMessage({type:"FORCE_AGENT_VALUE",forceAgent:forceAgent}),e?handleRegisterSW(t,n):(registerSWStarted=!1,t())):enableAgent||forceAgent?handleRegisterSW(t,n):(registerSWStarted=!1,t())).catch(t=>(registerSWStarted=!1,console.log(t),n()))})}loader()})()})();
+//# sourceMappingURL=capture.bundle.js.map{}
+</script>
+    <meta charset="utf-8" />
+<meta name="description" content="The PEI Office of Immigration is currently experiencing a high volume of applications to the Atlantic Immigration Program and has recently received a reduction in allocations from the Federal government. PEI provincial immigration pathways are dependent upon federal immigration allocations, application volumes, and provincial labour market needs. The Province is currently selecting and prioritizing skilled workers in PEI’s higher-demand sectors. As a result of these factors, at this time PEI is limiting applications to the Atlantic Immigration Program to workers in the healthcare" />
+<link rel="canonical" href="https://www.princeedwardisland.ca/en/service/atlantic-immigration-program-employer-designation-application" />
+<link rel="shortlink" href="https://www.princeedwardisland.ca/en/node/58682" />
+<link rel="image_src" href="/themes/custom/gpei/images/gpei-og-preview.jpg" />
+<meta name="department" content="Office of Immigration＞Intake Unit" />
+<meta name="topics" content="Government＞Departments＞Workforce, Advanced Learning and Population＞Immigration#Government＞Agencies, Boards and Commissions＞Office of Immigration＞Atlantic Immigration Program" />
+<meta property="og:site_name" content="Government of Prince Edward Island" />
+<meta property="og:url" content="https://www.princeedwardisland.ca/en/service/atlantic-immigration-program-employer-designation-application" />
+<meta property="og:title" content="Atlantic Immigration Program – Employer Designation Application" />
+<meta property="og:description" content="The PEI Office of Immigration is currently experiencing a high volume of applications to the Atlantic Immigration Program and has recently received a reduction in allocations from the Federal government. PEI provincial immigration pathways are dependent upon federal immigration allocations, application volumes, and provincial labour market needs. The Province is currently selecting and prioritizing skilled workers in PEI’s higher-demand sectors. As a result of these factors, at this time PEI is limiting applications to the Atlantic Immigration Program to workers in the healthcare" />
+<meta property="og:image" content="https://www.princeedwardisland.ca/themes/custom/gpei/images/gpei-og-preview.jpg" />
+<meta property="og:updated_time" content="2025-06-17T23:05:15-03:00" />
+<meta property="article:published_time" content="2022-02-08T10:04:00-04:00" />
+<meta property="article:modified_time" content="2025-06-17T23:05:15-03:00" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:description" content="The PEI Office of Immigration is currently experiencing a high volume of applications to the Atlantic Immigration Program and has recently received a reduction in allocations from the Federal government. PEI provincial immigration pathways are dependent upon federal immigration allocations, application volumes, and provincial labour market needs. The Province is currently selecting and prioritizing skilled workers in PEI’s higher-demand sectors. As a result of these factors, at this time PEI is limiting applications to the Atlantic Immigration Program to workers in the healthcare" />
+<meta name="twitter:title" content="Atlantic Immigration Program – Employer Designation Application" />
+<base href="/en/service/atlantic-immigration-program-employer-designation-application/" />
+<meta name="Generator" content="Drupal 10 (https://www.drupal.org)" />
+<meta name="MobileOptimized" content="width" />
+<meta name="HandheldFriendly" content="true" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="/themes/custom/gpei/favicon.png" type="image/png" />
+<link rel="alternate" hreflang="en" href="https://www.princeedwardisland.ca/en/service/atlantic-immigration-program-employer-designation-application" />
+<link rel="alternate" hreflang="fr" href="https://www.princeedwardisland.ca/fr/service/programme-dimmigration-au-canada-atlantique-demande-designation-lemployeur" />
+<script>window.a2a_config=window.a2a_config||{};a2a_config.callbacks=[];a2a_config.overlays=[];a2a_config.templates={};a2a_config.icon_color = "transparent,#007960";</script>
+
+    <title>Atlantic Immigration Program – Employer Designation Application | Government of Prince Edward Island</title>
+    <link rel="stylesheet" media="all" href="/sites/default/files/css/css_Mm8zbQ27jyvleFpRe8w72F2BVMefUQo2cNW-kuXOSlo.css?delta=0&amp;language=en&amp;theme=gpei&amp;include=eJyNkVFuxCAMRC8E4UiRY9zEWsApNpumpy9pE_WjWqU_lo0fMyOAGE2g7AHOZnirUsxhAtU9TKB09ZlUYSZ1KJUCSl6lUDEdaBt_J--nShCxtjzdks1Myh2FUON_GP_eGB-Jy8MnVuMy391ivHc_9P4w80rc46dGvQi-AmYqVCH5pT8IVa-ExpdjkZoh8Sc5-rDDJMTaVkjDObpDIthCmVyCXZqNU-PUdYJtgpLGS-7cRlaUJ9U99Ax975Sg4jLCyiM0kyNdIqPw4tzprkb558ufTJuG7zpkiS3RF9L919w" />
+<link rel="stylesheet" media="all" href="/sites/default/files/css/css_yhW3oRoFZNg9E_lsvxPajjWJjb0vQso0gZglH3HQ-uk.css?delta=1&amp;language=en&amp;theme=gpei&amp;include=eJyNkVFuxCAMRC8E4UiRY9zEWsApNpumpy9pE_WjWqU_lo0fMyOAGE2g7AHOZnirUsxhAtU9TKB09ZlUYSZ1KJUCSl6lUDEdaBt_J--nShCxtjzdks1Myh2FUON_GP_eGB-Jy8MnVuMy391ivHc_9P4w80rc46dGvQi-AmYqVCH5pT8IVa-ExpdjkZoh8Sc5-rDDJMTaVkjDObpDIthCmVyCXZqNU-PUdYJtgpLGS-7cRlaUJ9U99Ax975Sg4jLCyiM0kyNdIqPw4tzprkb558ufTJuG7zpkiS3RF9L919w" />
+
+    <script type="application/json" data-drupal-selector="drupal-settings-json">{"path":{"baseUrl":"\/","pathPrefix":"en\/","currentPath":"node\/58682","currentPathIsAdmin":false,"isFront":false,"currentLanguage":"en"},"pluralDelimiter":"\u0003","suppressDeprecationErrors":true,"gtag":{"tagId":"","consentMode":false,"otherIds":[],"events":[],"additionalConfigInfo":[]},"ajaxPageState":{"libraries":"eJyNUtFuwyAM_CESPgk5jkdZDc6waZd9_UjXqNqqKnsx5_PB2QDMswmU1cMdjG9VijlkUF39BEo7zqQKkdShVPIoeZFCxXSka3hkwzBVghlry9OhsplJOVIh1Pk_muGjJTxzKueBk1oq8WhXwmP37bwnTVwo9fa5UQ-CrwSRClXg4dQvhOqghJZ2xyI1A6cvcvRpm4mfa1uAx3vqokhkCgbRxx7-5iO8w-dvMrvN1tuJMt1gyGvYFpaYin9igmJNi6ljWKVZmFri3qe3q6Bw2Nu9V-ekKBeqq-8z9rpTgoqnAEsK0Ey26ZmM_AveqYFt74K6j_pgnK5qlH_-2yXRVf0tjlnmxvQNsEoJCw","theme":"gpei","theme_token":null},"ajaxTrustedUrl":{"\/en\/search":true},"gtm":{"tagId":null,"settings":{"data_layer":"dataLayer","include_classes":false,"allowlist_classes":"","blocklist_classes":"","include_environment":false,"environment_id":"","environment_token":""},"tagIds":["GTM-TW6WCV"]},"data":{"extlink":{"extTarget":true,"extTargetAppendNewWindowLabel":"(opens in a new window)","extTargetNoOverride":true,"extNofollow":false,"extTitleNoOverride":false,"extNoreferrer":true,"extFollowNoOverride":false,"extClass":"0","extLabel":"","extImgClass":false,"extSubdomains":true,"extExclude":"","extInclude":"","extCssExclude":".menu, .ew-button--dark","extCssInclude":"","extCssExplicit":"","extAlert":false,"extAlertText":"This link will take you to an external web site. We are not responsible for their content.","extHideIcons":true,"mailtoClass":"0","telClass":"","mailtoLabel":"(link sends email)","telLabel":"(link is a phone number)","extUseFontAwesome":true,"extIconPlacement":"after","extPreventOrphan":false,"extFaLinkClasses":"fa fa-external-link","extFaMailtoClasses":"fa fa-envelope-o","extAdditionalLinkClasses":"","extAdditionalMailtoClasses":"","extAdditionalTelClasses":"","extFaTelClasses":"fa fa-phone","whitelistedDomains":[],"extExcludeNoreferrer":""}},"statistics":{"data":{"nid":"58682"},"url":"\/core\/modules\/statistics\/statistics.php"},"search_api_autocomplete":{"search":{"auto_submit":true}},"user":{"uid":0,"permissionsHash":"76fd829303e33a7d9ffa7fb9fcab8ccf026fc13c0fba665085e384216303e124"}}</script>
+<script src="/sites/default/files/js/js_6mjzJZClArAR9nudT6NYyZW-I585uaiWvHnuQvYSuLs.js?scope=header&amp;delta=0&amp;language=en&amp;theme=gpei&amp;include=eJx1jksOwyAMRC-E4EiWBa7jFjDCjpTcvh-litqqm5l5bzVYiiv2PeEx4mVq90CbV-m3VOY6sMYDA6tyJXDkxI_45ohX3D5lCzxIki_U6DWh7fCsqiw9_RiwPGW4BSOceQEcAri6Zm2jklP644M5uphLtvfp09wBjt1azA"></script>
+<script src="/modules/contrib/google_tag/js/gtag.js?t24n4d"></script>
+<script src="/modules/contrib/google_tag/js/gtm.js?t24n4d"></script>
+<script src="https://wdf.princeedwardisland.ca/mypei/auth/polyfill-webcomp-es5.js"></script>
+<script src="https://wdf.princeedwardisland.ca/mypei/auth/polyfills-es5.js"></script>
+<script src="https://wdf.princeedwardisland.ca/mypei/auth/polyfills-es2015.js"></script>
+<script src="https://wdf.princeedwardisland.ca/mypei/auth/polyfill-webcomp.js"></script>
+<script src="https://wdf.princeedwardisland.ca/mypei/auth/scripts.js"></script>
+<script src="https://wdf.princeedwardisland.ca/mypei/auth/main-es2015.js"></script>
+
+  <script>var __uzdbm_1 = "8fb6fa06-3322-41bf-9c24-51d81cac60ef";var __uzdbm_2 = "ZGUwMDEyNjAtY2JuZi00ZjdlLWJkODUtNjI4ZjVlOWU2ODQwJDEwOS43NC4zMC45OQ==";var __uzdbm_3 = "7f90008fb6fa06-3322-41bf-9c24-51d81cac60ef1-175819794910374774-000a6016f6d67de80bd16";var __uzdbm_4 = "false";var __uzdbm_5 = "uzmx";var __uzdbm_6 = "7f9000054a1d5f-1c96-48f9-8a83-1492a96040931-175819794910374774-319d370d2578744419";var __uzdbm_7 = "princeedwardisland.ca";</script> <script>   (function (w, d, e, u, c, g, a, b) {     w["SSJSConnectorObj"] = w["SSJSConnectorObj"] || {       ss_cid: c,       domain_info: "auto",     };     w[g] = function (i, j) {       w["SSJSConnectorObj"][i] = j;     };     a = d.createElement(e);     a.async = true;     if (       navigator.userAgent.indexOf('MSIE') !== -1 ||       navigator.appVersion.indexOf('Trident/') > -1     ) {       u = u.replace("/advanced/", "/advanced/ie/");     }     a.src = u;     b = d.getElementsByTagName(e)[0];     b.parentNode.insertBefore(a, b);   })(     window, document, "script", "https://www.princeedwardisland.ca/18f5227b-e27b-445a-a53f-f845fbe69b40/stormcaster.js", "cbnh", "ssConf"   );   ssConf("c1", "https://www.princeedwardisland.ca");   ssConf("c3", "c99a4269-161c-4242-a3f0-28d44fa6ce24");   ssConf("au", "princeedwardisland.ca");   ssConf("cu", "validate.perfdrive.com, ssc"); </script></head>
+  <body class="path-node page-node-type-service">
+        <a href="#main-content" class="visually-hidden focusable skip-link">
+      Skip to main content
+    </a>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TW6WCV"
+                  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+      <div class="dialog-off-canvas-main-canvas" data-off-canvas-main-canvas>
+    <div  class="layout-container tw-min-h-[100dvh] tw-flex tw-flex-col tw-relative">
+    <div class="region region-header-alerts">
+    <div class="views-element-container block block-views block-views-blockalerts-displays-block-emergency-alerts" id="block-gpei-views-block-alerts-displays-block-emergency-alerts">
+  
+    
+      <div><div class="view view-alerts-displays view-id-alerts_displays view-display-id-block_emergency_alerts js-view-dom-id-d83183fac11fa373871b3f320756545d35a55492a82fbe238dd75ad10f67d99d">
+  
+    
+      
+  
+          </div>
+</div>
+
+  </div>
+
+  </div>
+
+  <header class="ew-header tw-bg-primary-green tw-w-full tw-sticky tw-top-0 tw-z-fixed tw-h-[3.875rem] md:tw-h-28" role="banner">
+    <div class="tw-container tw-h-full tw-flex tw-justify-between [&_a]:tw-text-bright-green [&>.region-header-branding_img]:tw-h-11 xl:[&>.region-header-branding_img]:tw-h-20">
+        <div class="tw-my-auto tw-pt-0.5 region region-header-branding [&amp;_.site-logo]:tw-block">
+    <div id="block-gpei-branding" class="block block-system block-system-branding-block">
+  
+    
+        <a href="/en" rel="home" class="site-logo">
+              <img src="/themes/custom/gpei/images/gpei-logo.svg" alt="Home" />
+          </a>
+      </div>
+
+  </div>
+
+        <div class="region region-header-menu">
+    <nav role="navigation" aria-labelledby="block-gpei-mainnavigation-menu" id="block-gpei-mainnavigation" class="block block-menu navigation menu--main">
+            
+  <h2 class="visually-hidden" id="block-gpei-mainnavigation-menu">Main navigation</h2>
+  
+
+        
+
+  <ul data-region="header_menu" class="menu menu-level-0">
+                  
+        <li class="menu-item">
+          <a href="/en" data-drupal-link-system-path="&lt;front&gt;">Home</a>
+                                
+  
+  <div class="menu_link_content menu-link-contentmain view-mode-default menu-dropdown menu-type-default">
+              
+            </div>
+
+
+
+                  </li>
+                      
+        <li class="has-menu menu-item">
+          <a href="/en/about-pei" data-drupal-link-system-path="taxonomy/term/2187">About PEI</a>
+                                
+  
+  <div class="menu_link_content menu-link-contentmain view-mode-default menu-dropdown menu-dropdown-0 menu-type-default">
+                <div class="layout layout--twocol-section layout--twocol-section--50-50">
+
+          <div  class="layout__region layout__region--first">
+        <nav role="navigation" aria-labelledby="-menu" class="block block-menu navigation menu--megamenu">
+      
+  <h2 id="-menu">About PEI Topics</h2>
+  
+
+        
+              <ul class="menu">
+                    <li class="menu-item">
+        <a href="/en/topic/history-of-prince-edward-island" data-drupal-link-system-path="taxonomy/term/2188">History of Prince Edward Island</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/topic/immigrate" data-drupal-link-system-path="taxonomy/term/2203">Immigrate</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/topic/move-to-pei" data-drupal-link-system-path="taxonomy/term/2196">Move to PEI</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/topic/learn-about-pei" data-drupal-link-system-path="taxonomy/term/2192">Learn about PEI</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/topic/pei-success" data-drupal-link-system-path="taxonomy/term/2364">PEI Success</a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+
+      </div>
+    
+          <div  class="layout__region layout__region--second">
+        <nav role="navigation" aria-labelledby="-menu" class="block block-menu navigation menu--megamenu">
+      
+  <h2 id="-menu">About PEI Services</h2>
+  
+
+        
+              <ul class="menu">
+                    <li class="menu-item">
+        <a href="/en/alerts" data-drupal-link-system-path="node/69559">Advisories</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/events" title="Events" data-drupal-link-system-path="events">Events</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/topic/maps-and-locations" data-drupal-link-system-path="taxonomy/term/2194">Maps of PEI</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/news" data-drupal-link-system-path="node/69557">News</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/service/search-public-archives-material-online" data-drupal-link-system-path="node/58438">Search the Archives Online</a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+
+      </div>
+    
+  </div>
+
+              <div class="see-more-link tw-hidden lg:tw-block tw-pt-2">
+          
+  
+
+
+
+
+    <a  data-component-id="ew_components:button" href="/en/about-pei" class="ew-button ew-button--primary tw-py-2.5 tw-px-8 tw-text-center">
+        See more About PEI Topics
+          
+      </a>
+
+        </div>
+        <div class="see-more-link tw-py-5 lg:tw-hidden tw-pt-2">
+          <a href="/en/about-pei" class="tw-inline-flex tw-flex-row tw-items-center tw-gap-2">
+            <span class="tw-text-base tw-font-headers tw-text-dark tw-font-medium tw-tracking-[-0.01em]">
+              See more About PEI Topics
+            </span>
+            
+
+
+
+      <i  data-component-id="ew_components:icon" class="ew-icon icon icon-arrow-right tw-text-primary-green"></i>
+  
+          </a>
+        </div>
+            </div>
+
+
+
+                  </li>
+                      
+        <li class="has-menu menu-item">
+          <a href="/en/residents" data-drupal-link-system-path="taxonomy/term/1922">Residents</a>
+                                
+  
+  <div class="menu_link_content menu-link-contentmain view-mode-default menu-dropdown menu-dropdown-0 menu-type-default">
+                <div class="layout layout--twocol-section layout--twocol-section--50-50">
+
+          <div  class="layout__region layout__region--first">
+        <nav role="navigation" aria-labelledby="-menu" class="block block-menu navigation menu--megamenu">
+      
+  <h2 id="-menu">Resident Topics</h2>
+  
+
+        
+              <ul class="menu">
+                    <li class="menu-item">
+        <a href="/en/topic/energy-efficiency" data-drupal-link-system-path="taxonomy/term/2419">Energy Efficiency</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/topic/housing" data-drupal-link-system-path="taxonomy/term/1966">Housing</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/topic/health" data-drupal-link-system-path="taxonomy/term/1952">Health</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/topic/jobs" data-drupal-link-system-path="taxonomy/term/1923">Jobs</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/topic/jobs-in-health-care" data-drupal-link-system-path="taxonomy/term/1926">Jobs in Health Care</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/topic/home-and-property" data-drupal-link-system-path="taxonomy/term/2003">Home and Property</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/topic/tax-administration-and-property-records" data-drupal-link-system-path="taxonomy/term/2421">Tax Administration and Property Records</a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+
+      </div>
+    
+          <div  class="layout__region layout__region--second">
+        <nav role="navigation" aria-labelledby="-menu" class="block block-menu navigation menu--megamenu">
+      
+  <h2 id="-menu">Resident Services</h2>
+  
+
+        
+              <ul class="menu">
+                    <li class="menu-item">
+        <a href="/en/forms" data-drupal-link-system-path="node/69556">Forms</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/publications" data-drupal-link-system-path="node/69555">Publications</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/search?f%5B0%5D=content_type%3Aservice&amp;f%5B1%5D=service_category%3A534" data-drupal-link-query="{&quot;f&quot;:[&quot;content_type:service&quot;,&quot;service_category:534&quot;]}" data-drupal-link-system-path="search">Online Transportation Services</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/search?f%5B0%5D=content_type%3Aservice&amp;f%5B1%5D=service_category%3A532" data-drupal-link-query="{&quot;f&quot;:[&quot;content_type:service&quot;,&quot;service_category:532&quot;]}" data-drupal-link-system-path="search">Online Health Services</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/search?f%5B0%5D=content_type%3Aservice&amp;f%5B1%5D=service_category%3A529" data-drupal-link-query="{&quot;f&quot;:[&quot;content_type:service&quot;,&quot;service_category:529&quot;]}" data-drupal-link-system-path="search">Online Education and Childcare Services</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/search?f%5B0%5D=content_type%3Aservice&amp;f%5B1%5D=service_category%3A531" data-drupal-link-query="{&quot;f&quot;:[&quot;content_type:service&quot;,&quot;service_category:531&quot;]}" data-drupal-link-system-path="search">Online Services for Families and Communities</a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+
+      </div>
+    
+  </div>
+  <div class="layout layout--onecol">
+    <div  class="layout__region layout__region--content">
+      <nav role="navigation" aria-labelledby="-menu" class="block block-menu navigation menu--megamenu">
+      
+  <h2 id="-menu">Resident Audiences</h2>
+  
+
+        
+              <ul class="menu">
+                    <li class="menu-item">
+        <a href="/en/topic/youth" data-drupal-link-system-path="taxonomy/term/2015">Youth</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/topic/new-residents" data-drupal-link-system-path="taxonomy/term/2026">New Residents</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/topic/family" data-drupal-link-system-path="taxonomy/term/2209">Family</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/topic/seniors" data-drupal-link-system-path="taxonomy/term/2009">Seniors</a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+
+    </div>
+  </div>
+
+              <div class="see-more-link tw-hidden lg:tw-block tw-pt-2">
+          
+  
+
+
+
+
+    <a  data-component-id="ew_components:button" href="/en/residents" class="ew-button ew-button--primary tw-py-2.5 tw-px-8 tw-text-center">
+        See more Residents Topics
+          
+      </a>
+
+        </div>
+        <div class="see-more-link tw-py-5 lg:tw-hidden tw-pt-2">
+          <a href="/en/residents" class="tw-inline-flex tw-flex-row tw-items-center tw-gap-2">
+            <span class="tw-text-base tw-font-headers tw-text-dark tw-font-medium tw-tracking-[-0.01em]">
+              See more Residents Topics
+            </span>
+            
+
+
+
+      <i  data-component-id="ew_components:icon" class="ew-icon icon icon-arrow-right tw-text-primary-green"></i>
+  
+          </a>
+        </div>
+            </div>
+
+
+
+                  </li>
+                      
+        <li class="has-menu menu-item">
+          <a href="/en/topic/business" data-drupal-link-system-path="taxonomy/term/2036">Business</a>
+                                
+  
+  <div class="menu_link_content menu-link-contentmain view-mode-default menu-dropdown menu-dropdown-0 menu-type-default">
+                <div class="layout layout--twocol-section layout--twocol-section--50-50">
+
+          <div  class="layout__region layout__region--first">
+        <nav role="navigation" aria-labelledby="-menu" class="block block-menu navigation menu--megamenu">
+      
+  <h2 id="-menu">Business Topics</h2>
+  
+
+        
+              <ul class="menu">
+                    <li class="menu-item">
+        <a href="/en/topic/agriculture-tourism-natural-resources-and-industry" data-drupal-link-system-path="taxonomy/term/2401">Agriculture, Tourism, Natural Resources and Industry</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/topic/business-start-up-and-entrepreneurship" data-drupal-link-system-path="taxonomy/term/2300">Business Start-up and Entrepreneurship</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/topic/hr-hiring-managing-and-training" data-drupal-link-system-path="taxonomy/term/2283">HR: Hiring, Managing and Training</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/topic/loans-and-incentives" data-drupal-link-system-path="taxonomy/term/2282">Loans and Incentives</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/topic/productivity-and-innovation" data-drupal-link-system-path="taxonomy/term/2286">Productivity and Innovation</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/topic/permits-licensing-and-business-tax" data-drupal-link-system-path="taxonomy/term/2291">Permits, Licensing and Business Tax</a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+
+      </div>
+    
+          <div  class="layout__region layout__region--second">
+        <nav role="navigation" aria-labelledby="-menu" class="block block-menu navigation menu--megamenu">
+      
+  <h2 id="-menu">Business Services</h2>
+  
+
+        
+              <ul class="menu">
+                    <li class="menu-item">
+        <a href="/en/search?f%5B0%5D=content_type%3Aservice&amp;f%5B1%5D=service_category%3A528" data-drupal-link-query="{&quot;f&quot;:[&quot;content_type:service&quot;,&quot;service_category:528&quot;]}" data-drupal-link-system-path="search">Online Business and Industry Services</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/feature/search-for-tenders-and-procurement-opportunities" data-drupal-link-system-path="node/69530">View Tender Opportunities</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/information/economic-development-innovation-and-trade/business-navigator" data-drupal-link-system-path="node/69004">Contact a Business Navigator</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/feature/pei-business-corporate-registry" data-drupal-link-system-path="node/69507">PEI Business/Corporate Registry</a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+
+      </div>
+    
+  </div>
+  <div class="layout layout--onecol">
+    <div  class="layout__region layout__region--content">
+      <nav role="navigation" aria-labelledby="-menu" class="block block-menu navigation menu--megamenu">
+      
+  <h2 id="-menu">Business Segments</h2>
+  
+
+        
+              <ul class="menu">
+                    <li class="menu-item">
+        <a href="/en/topic/exporting-from-pei" data-drupal-link-system-path="taxonomy/term/2039">Exporting from PEI</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/topic/investing-in-pei" data-drupal-link-system-path="taxonomy/term/2037">Investing in PEI</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/topic/pei-economy" data-drupal-link-system-path="taxonomy/term/2038">PEI Economy</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/topic/supporting-business" data-drupal-link-system-path="taxonomy/term/2040">Supporting Business</a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+
+    </div>
+  </div>
+
+              <div class="see-more-link tw-hidden lg:tw-block tw-pt-2">
+          
+  
+
+
+
+
+    <a  data-component-id="ew_components:button" href="/en/topic/business" class="ew-button ew-button--primary tw-py-2.5 tw-px-8 tw-text-center">
+        See more Business Topics
+          
+      </a>
+
+        </div>
+        <div class="see-more-link tw-py-5 lg:tw-hidden tw-pt-2">
+          <a href="/en/topic/business" class="tw-inline-flex tw-flex-row tw-items-center tw-gap-2">
+            <span class="tw-text-base tw-font-headers tw-text-dark tw-font-medium tw-tracking-[-0.01em]">
+              See more Business Topics
+            </span>
+            
+
+
+
+      <i  data-component-id="ew_components:icon" class="ew-icon icon icon-arrow-right tw-text-primary-green"></i>
+  
+          </a>
+        </div>
+            </div>
+
+
+
+                  </li>
+                      
+        <li class="has-menu menu-item">
+          <a href="/en/topic/government" data-drupal-link-system-path="taxonomy/term/2042">Government</a>
+                                
+  
+  <div class="menu_link_content menu-link-contentmain view-mode-default menu-dropdown menu-dropdown-0 menu-type-default">
+                <div class="layout layout--twocol-section layout--twocol-section--50-50">
+
+          <div  class="layout__region layout__region--first">
+        <nav role="navigation" aria-labelledby="-menu" class="block block-menu navigation menu--megamenu">
+      
+  <h2 id="-menu">Government Topics</h2>
+  
+
+        
+              <ul class="menu">
+                    <li class="menu-item">
+        <a href="/en/topic/agencies-boards-and-commissions" data-drupal-link-system-path="taxonomy/term/2160">Agencies, Boards and Commissions</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/topic/departments" data-drupal-link-system-path="taxonomy/term/2044">Departments</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/topic/executive-council-office" data-drupal-link-system-path="taxonomy/term/2182">Executive Council Office</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/topic/health-pei" data-drupal-link-system-path="taxonomy/term/2163">Health PEI</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/topic/innovation-pei" data-drupal-link-system-path="taxonomy/term/2173">Innovation PEI</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/topic/municipal-governments" data-drupal-link-system-path="taxonomy/term/2411">Municipal Governments</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/topic/premier-of-prince-edward-island" data-drupal-link-system-path="taxonomy/term/2043">Premier of Prince Edward Island</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/publications" data-drupal-link-system-path="node/69555">Publications</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/topic/skillspei" data-drupal-link-system-path="taxonomy/term/2488">SkillsPEI</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/topic/tourism-pei" data-drupal-link-system-path="taxonomy/term/2144">Tourism PEI</a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+
+      </div>
+    
+          <div  class="layout__region layout__region--second">
+        <nav role="navigation" aria-labelledby="-menu" class="block block-menu navigation menu--megamenu">
+      
+  <h2 id="-menu">Government Services</h2>
+  
+
+        
+              <ul class="menu">
+                    <li class="menu-item">
+        <a href="/en/service/apply-to-engage-pei" data-drupal-link-system-path="node/58442">Apply to Engage PEI</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/phone" data-drupal-link-system-path="phone">Employee Directory</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/legislation?f%5B0%5D=glossary_az%3AA" data-drupal-link-query="{&quot;f&quot;:[&quot;glossary_az:A&quot;]}" data-drupal-link-system-path="node/69548">Legislation</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/news" data-drupal-link-system-path="node/69557">News</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/publications/orders-in-council" data-drupal-link-system-path="node/69568">Orders in Council</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/service/public-disclosure-of-expenses" data-drupal-link-system-path="node/58525">Public Disclosures</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/service/make-a-request-for-information-foipp" data-drupal-link-system-path="node/58439">Request for Information (FOIPP)</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/royalgazette" data-drupal-link-system-path="royalgazette">Royal Gazette</a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+
+      </div>
+    
+  </div>
+
+              <div class="see-more-link tw-hidden lg:tw-block tw-pt-2">
+          
+  
+
+
+
+
+    <a  data-component-id="ew_components:button" href="/en/topic/government" class="ew-button ew-button--primary tw-py-2.5 tw-px-8 tw-text-center">
+        See more Government Topics
+          
+      </a>
+
+        </div>
+        <div class="see-more-link tw-py-5 lg:tw-hidden tw-pt-2">
+          <a href="/en/topic/government" class="tw-inline-flex tw-flex-row tw-items-center tw-gap-2">
+            <span class="tw-text-base tw-font-headers tw-text-dark tw-font-medium tw-tracking-[-0.01em]">
+              See more Government Topics
+            </span>
+            
+
+
+
+      <i  data-component-id="ew_components:icon" class="ew-icon icon icon-arrow-right tw-text-primary-green"></i>
+  
+          </a>
+        </div>
+            </div>
+
+
+
+                  </li>
+                      
+        <li class="has-menu menu-item">
+          <a href="/en/topic/online-services" data-drupal-link-system-path="taxonomy/term/2849">Online Services</a>
+                                
+  
+  <div class="menu_link_content menu-link-contentmain view-mode-default menu-dropdown menu-dropdown-0 menu-type-default">
+                <div class="layout layout--twocol-section layout--twocol-section--50-50">
+
+          <div  class="layout__region layout__region--first">
+        <nav role="navigation" aria-labelledby="-menu" class="block block-menu navigation menu--megamenu">
+      
+  <h2 id="-menu">Online services</h2>
+  
+
+        
+              <ul class="menu">
+                    <li class="menu-item">
+        <a href="/en/search?f%5B0%5D=content_type%3Aservice&amp;f%5B1%5D=service_category%3A528" data-drupal-link-query="{&quot;f&quot;:[&quot;content_type:service&quot;,&quot;service_category:528&quot;]}" data-drupal-link-system-path="search">Business and Industry</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/search?f%5B0%5D=content_type%3Aservice&amp;f%5B1%5D=service_category%3A530" data-drupal-link-query="{&quot;f&quot;:[&quot;content_type:service&quot;,&quot;service_category:530&quot;]}" data-drupal-link-system-path="search">Engage with Government</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/search?f%5B0%5D=content_type%3Aservice&amp;f%5B1%5D=service_category%3A529" data-drupal-link-query="{&quot;f&quot;:[&quot;content_type:service&quot;,&quot;service_category:529&quot;]}" data-drupal-link-system-path="search">Education</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/search?f%5B0%5D=content_type%3Aservice&amp;f%5B1%5D=service_category%3A538" data-drupal-link-query="{&quot;f&quot;:[&quot;content_type:service&quot;,&quot;service_category:538&quot;]}" data-drupal-link-system-path="search">Environment</a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+
+      </div>
+    
+          <div  class="layout__region layout__region--second">
+        <nav role="navigation" aria-labelledby="-menu" class="block block-menu navigation menu--megamenu">
+            
+  <h2 class="visually-hidden" id="-menu">Mega Menu (Insert)</h2>
+  
+
+        
+              <ul class="menu">
+                    <li class="menu-item">
+        <a href="/en/search?f%5B0%5D=content_type%3Aservice&amp;f%5B1%5D=service_category%3A531" data-drupal-link-query="{&quot;f&quot;:[&quot;content_type:service&quot;,&quot;service_category:531&quot;]}" data-drupal-link-system-path="search">Family and Community</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/search?f%5B0%5D=content_type%3Aservice&amp;f%5B1%5D=service_category%3A532" data-drupal-link-query="{&quot;f&quot;:[&quot;content_type:service&quot;,&quot;service_category:532&quot;]}" data-drupal-link-system-path="search">Health</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/search?f%5B0%5D=content_type%3Aservice&amp;f%5B1%5D=service_category%3A533" data-drupal-link-query="{&quot;f&quot;:[&quot;content_type:service&quot;,&quot;service_category:533&quot;]}" data-drupal-link-system-path="search">Home and Property</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/search?f%5B0%5D=content_type%3Aservice&amp;f%5B1%5D=service_category%3A534" data-drupal-link-query="{&quot;f&quot;:[&quot;content_type:service&quot;,&quot;service_category:534&quot;]}" data-drupal-link-system-path="search">Transportation</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/search?f%5B0%5D=content_type%3Aservice&amp;f%5B1%5D=service_category%3A535" data-drupal-link-query="{&quot;f&quot;:[&quot;content_type:service&quot;,&quot;service_category:535&quot;]}" data-drupal-link-system-path="search">Work</a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+
+      </div>
+    
+  </div>
+
+              <div class="see-more-link tw-hidden lg:tw-block tw-pt-2">
+          
+  
+
+
+
+
+    <a  data-component-id="ew_components:button" href="/en/topic/online-services" class="ew-button ew-button--primary tw-py-2.5 tw-px-8 tw-text-center">
+        See more Online Services Topics
+          
+      </a>
+
+        </div>
+        <div class="see-more-link tw-py-5 lg:tw-hidden tw-pt-2">
+          <a href="/en/topic/online-services" class="tw-inline-flex tw-flex-row tw-items-center tw-gap-2">
+            <span class="tw-text-base tw-font-headers tw-text-dark tw-font-medium tw-tracking-[-0.01em]">
+              See more Online Services Topics
+            </span>
+            
+
+
+
+      <i  data-component-id="ew_components:icon" class="ew-icon icon icon-arrow-right tw-text-primary-green"></i>
+  
+          </a>
+        </div>
+            </div>
+
+
+
+                  </li>
+          </ul>
+
+
+  </nav>
+
+  </div>
+
+        <div class="region region-header-right-part tw-flex tw-items-center">
+    <div class="tw-hidden lg:tw-flex tw-items-center"><div class="language-switcher-language-url block block-language block-language-blocklanguage-interface" id="block-gpei-languageswitcher" role="navigation">
+  
+    
+      <ul class="links"><li hreflang="en" data-drupal-link-system-path="node/58682" class="en is-active" aria-current="page"><a href="/en/service/atlantic-immigration-program-employer-designation-application" class="language-link is-active" hreflang="en" data-drupal-link-system-path="node/58682" aria-current="page">English</a></li><li hreflang="fr" data-drupal-link-system-path="node/58682" class="fr"><a href="/fr/service/programme-dimmigration-au-canada-atlantique-demande-designation-lemployeur" class="language-link" hreflang="fr" data-drupal-link-system-path="node/58682">Français</a></li></ul>
+  </div>
+<div id="block-gpei-mypeiloginblock-2" class="block block-gpei-my-pei-login block-gpei-my-pei-login-block">
+  
+    
+      <div class="myPEI_login">
+    <mypei-auth-app></mypei-auth-app>
+</div>
+
+
+
+  </div>
+</div>
+    <button class="search-button-toggle tw-relative tw-p-2 tw-h-10 tw-w-10" aria-expanded="false">
+      <i class="icon-search tw-icon tw-text-[1.5rem] tw-text-bright-green hover:tw-text-white tw-visible tw-absolute tw-left-2 tw-top-2 tw-h-6"><span class="visually-hidden">Open search</span></i>
+      <i class="icon-close hidden tw-icon tw-text-[1.5rem] tw-text-bright-green hover:tw-text-white tw-visible tw-absolute tw-left-2 tw-top-2 tw-h-6"><span class="visually-hidden">Close search</span></i>
+    </button>
+
+    <button
+      class="menu-button-toggle js-menu-toggle tw-flex tw-items-center tw-justify-center tw-p-2 tw-w-10 tw-h-10 lg:tw-hidden"
+      type="button"
+      aria-label="Menu"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <span class="menu-toggle-icon tw-relative"></span>
+      <span class="visually-hidden">Mobile navigation</span>
+    </button>
+  </div>
+
+
+              <div class="search-dropdown tw-hidden tw-w-full tw-h-[8.5rem] lg:tw-h-[12.25rem] tw-absolute tw--bottom-[8.5rem] lg:tw--bottom-[12.25rem] tw-left-0 tw-bg-gray-neutral-100">
+          <div class="max-xl:tw-container xl:tw-w-full xl:tw-mx-auto xl:tw-max-w-[72.125rem] tw-my-6 lg:tw-my-12 [&_.js-form-submit]:tw-hidden">
+              <div class="region region-search">
+    <div class="search-api-form block block-search-api-block block-search-api-form-block" data-drupal-selector="search-api-form" id="block-gpei-searchapiform">
+  
+      <h2>Search Government of PEI</h2>
+    
+      <form action="/en/search" method="get" id="search-api-form" accept-charset="UTF-8">
+  <div class="js-form-item form-item js-form-type-search-api-autocomplete form-type-search-api-autocomplete js-form-item-fulltext form-item-fulltext form-no-label">
+      <label for="edit-fulltext" class="visually-hidden">Search</label>
+        <input title="Enter the terms you wish to search for." data-drupal-selector="edit-fulltext" data-search-api-autocomplete-search="search" class="form-autocomplete form-text" data-autocomplete-path="/en/search_api_autocomplete/search" type="text" id="edit-fulltext" name="fulltext" value="" size="15" maxlength="128" placeholder="Search PEI by keyword..." />
+
+        </div>
+<div data-drupal-selector="edit-actions" class="form-actions js-form-wrapper form-wrapper" id="edit-actions"><input data-drupal-selector="edit-submit" type="submit" id="edit-submit" value="Search" class="button js-form-submit form-submit" />
+</div>
+
+</form>
+
+  </div>
+
+  </div>
+</div>
+        </div>
+          </div>
+  </header>
+      <div class="region-mobile-navigation tw-hidden lg:tw-hidden tw-bg-white [&.open]:tw-block">  <div class="region region-header-mobile-menu">
+    <nav role="navigation" aria-labelledby="block-gpei-mainnavigation-2-menu" id="block-gpei-mainnavigation-2" class="block block-menu navigation menu--main">
+            
+  <h2 class="visually-hidden" id="block-gpei-mainnavigation-2-menu">Main navigation</h2>
+  
+
+        
+
+  <ul data-region="header_mobile_menu" class="menu mobile-navigation menu-level-0">
+                          
+        <li class="menu-item">
+          <a href="/en" data-drupal-link-system-path="&lt;front&gt;">Home</a>
+                                                      
+  
+  <div class="menu_link_content menu-link-contentmain view-mode-default menu-dropdown menu-type-default">
+              
+            </div>
+
+
+
+                              </li>
+                                
+        <li class="has-menu menu-item dropdown">
+          <a href="/en/about-pei" data-drupal-link-system-path="taxonomy/term/2187">About PEI</a>
+                                  <button class="tw-dropdown-toggle collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    aria-expanded="false"
+                    data-bs-target="#about-pei"
+                    aria-controls="about-pei">
+            </button>
+                                          <div id='about-pei' class="children-menu collapse">            
+  
+  <div class="menu_link_content menu-link-contentmain view-mode-default menu-dropdown menu-dropdown-0 menu-type-default">
+                <div class="layout layout--twocol-section layout--twocol-section--50-50">
+
+          <div  class="layout__region layout__region--first">
+        <nav role="navigation" aria-labelledby="-menu" class="block block-menu navigation menu--megamenu">
+      
+  <h2 id="-menu">About PEI Topics</h2>
+  
+
+        
+              <ul class="menu">
+                    <li class="menu-item">
+        <a href="/en/topic/history-of-prince-edward-island" data-drupal-link-system-path="taxonomy/term/2188">History of Prince Edward Island</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/topic/immigrate" data-drupal-link-system-path="taxonomy/term/2203">Immigrate</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/topic/move-to-pei" data-drupal-link-system-path="taxonomy/term/2196">Move to PEI</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/topic/learn-about-pei" data-drupal-link-system-path="taxonomy/term/2192">Learn about PEI</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/topic/pei-success" data-drupal-link-system-path="taxonomy/term/2364">PEI Success</a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+
+      </div>
+    
+          <div  class="layout__region layout__region--second">
+        <nav role="navigation" aria-labelledby="-menu" class="block block-menu navigation menu--megamenu">
+      
+  <h2 id="-menu">About PEI Services</h2>
+  
+
+        
+              <ul class="menu">
+                    <li class="menu-item">
+        <a href="/en/alerts" data-drupal-link-system-path="node/69559">Advisories</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/events" title="Events" data-drupal-link-system-path="events">Events</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/topic/maps-and-locations" data-drupal-link-system-path="taxonomy/term/2194">Maps of PEI</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/news" data-drupal-link-system-path="node/69557">News</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/service/search-public-archives-material-online" data-drupal-link-system-path="node/58438">Search the Archives Online</a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+
+      </div>
+    
+  </div>
+
+              <div class="see-more-link tw-hidden lg:tw-block tw-pt-2">
+          
+  
+
+
+
+
+    <a  data-component-id="ew_components:button" href="/en/about-pei" class="ew-button ew-button--primary tw-py-2.5 tw-px-8 tw-text-center">
+        See more About PEI Topics
+          
+      </a>
+
+        </div>
+        <div class="see-more-link tw-py-5 lg:tw-hidden tw-pt-2">
+          <a href="/en/about-pei" class="tw-inline-flex tw-flex-row tw-items-center tw-gap-2">
+            <span class="tw-text-base tw-font-headers tw-text-dark tw-font-medium tw-tracking-[-0.01em]">
+              See more About PEI Topics
+            </span>
+            
+
+
+
+      <i  data-component-id="ew_components:icon" class="ew-icon icon icon-arrow-right tw-text-primary-green"></i>
+  
+          </a>
+        </div>
+            </div>
+
+
+
+            </div>                  </li>
+                                
+        <li class="has-menu menu-item dropdown">
+          <a href="/en/residents" data-drupal-link-system-path="taxonomy/term/1922">Residents</a>
+                                  <button class="tw-dropdown-toggle collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    aria-expanded="false"
+                    data-bs-target="#residents"
+                    aria-controls="residents">
+            </button>
+                                          <div id='residents' class="children-menu collapse">            
+  
+  <div class="menu_link_content menu-link-contentmain view-mode-default menu-dropdown menu-dropdown-0 menu-type-default">
+                <div class="layout layout--twocol-section layout--twocol-section--50-50">
+
+          <div  class="layout__region layout__region--first">
+        <nav role="navigation" aria-labelledby="-menu" class="block block-menu navigation menu--megamenu">
+      
+  <h2 id="-menu">Resident Topics</h2>
+  
+
+        
+              <ul class="menu">
+                    <li class="menu-item">
+        <a href="/en/topic/energy-efficiency" data-drupal-link-system-path="taxonomy/term/2419">Energy Efficiency</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/topic/housing" data-drupal-link-system-path="taxonomy/term/1966">Housing</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/topic/health" data-drupal-link-system-path="taxonomy/term/1952">Health</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/topic/jobs" data-drupal-link-system-path="taxonomy/term/1923">Jobs</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/topic/jobs-in-health-care" data-drupal-link-system-path="taxonomy/term/1926">Jobs in Health Care</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/topic/home-and-property" data-drupal-link-system-path="taxonomy/term/2003">Home and Property</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/topic/tax-administration-and-property-records" data-drupal-link-system-path="taxonomy/term/2421">Tax Administration and Property Records</a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+
+      </div>
+    
+          <div  class="layout__region layout__region--second">
+        <nav role="navigation" aria-labelledby="-menu" class="block block-menu navigation menu--megamenu">
+      
+  <h2 id="-menu">Resident Services</h2>
+  
+
+        
+              <ul class="menu">
+                    <li class="menu-item">
+        <a href="/en/forms" data-drupal-link-system-path="node/69556">Forms</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/publications" data-drupal-link-system-path="node/69555">Publications</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/search?f%5B0%5D=content_type%3Aservice&amp;f%5B1%5D=service_category%3A534" data-drupal-link-query="{&quot;f&quot;:[&quot;content_type:service&quot;,&quot;service_category:534&quot;]}" data-drupal-link-system-path="search">Online Transportation Services</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/search?f%5B0%5D=content_type%3Aservice&amp;f%5B1%5D=service_category%3A532" data-drupal-link-query="{&quot;f&quot;:[&quot;content_type:service&quot;,&quot;service_category:532&quot;]}" data-drupal-link-system-path="search">Online Health Services</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/search?f%5B0%5D=content_type%3Aservice&amp;f%5B1%5D=service_category%3A529" data-drupal-link-query="{&quot;f&quot;:[&quot;content_type:service&quot;,&quot;service_category:529&quot;]}" data-drupal-link-system-path="search">Online Education and Childcare Services</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/search?f%5B0%5D=content_type%3Aservice&amp;f%5B1%5D=service_category%3A531" data-drupal-link-query="{&quot;f&quot;:[&quot;content_type:service&quot;,&quot;service_category:531&quot;]}" data-drupal-link-system-path="search">Online Services for Families and Communities</a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+
+      </div>
+    
+  </div>
+  <div class="layout layout--onecol">
+    <div  class="layout__region layout__region--content">
+      <nav role="navigation" aria-labelledby="-menu" class="block block-menu navigation menu--megamenu">
+      
+  <h2 id="-menu">Resident Audiences</h2>
+  
+
+        
+              <ul class="menu">
+                    <li class="menu-item">
+        <a href="/en/topic/youth" data-drupal-link-system-path="taxonomy/term/2015">Youth</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/topic/new-residents" data-drupal-link-system-path="taxonomy/term/2026">New Residents</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/topic/family" data-drupal-link-system-path="taxonomy/term/2209">Family</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/topic/seniors" data-drupal-link-system-path="taxonomy/term/2009">Seniors</a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+
+    </div>
+  </div>
+
+              <div class="see-more-link tw-hidden lg:tw-block tw-pt-2">
+          
+  
+
+
+
+
+    <a  data-component-id="ew_components:button" href="/en/residents" class="ew-button ew-button--primary tw-py-2.5 tw-px-8 tw-text-center">
+        See more Residents Topics
+          
+      </a>
+
+        </div>
+        <div class="see-more-link tw-py-5 lg:tw-hidden tw-pt-2">
+          <a href="/en/residents" class="tw-inline-flex tw-flex-row tw-items-center tw-gap-2">
+            <span class="tw-text-base tw-font-headers tw-text-dark tw-font-medium tw-tracking-[-0.01em]">
+              See more Residents Topics
+            </span>
+            
+
+
+
+      <i  data-component-id="ew_components:icon" class="ew-icon icon icon-arrow-right tw-text-primary-green"></i>
+  
+          </a>
+        </div>
+            </div>
+
+
+
+            </div>                  </li>
+                                
+        <li class="has-menu menu-item dropdown">
+          <a href="/en/topic/business" data-drupal-link-system-path="taxonomy/term/2036">Business</a>
+                                  <button class="tw-dropdown-toggle collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    aria-expanded="false"
+                    data-bs-target="#business"
+                    aria-controls="business">
+            </button>
+                                          <div id='business' class="children-menu collapse">            
+  
+  <div class="menu_link_content menu-link-contentmain view-mode-default menu-dropdown menu-dropdown-0 menu-type-default">
+                <div class="layout layout--twocol-section layout--twocol-section--50-50">
+
+          <div  class="layout__region layout__region--first">
+        <nav role="navigation" aria-labelledby="-menu" class="block block-menu navigation menu--megamenu">
+      
+  <h2 id="-menu">Business Topics</h2>
+  
+
+        
+              <ul class="menu">
+                    <li class="menu-item">
+        <a href="/en/topic/agriculture-tourism-natural-resources-and-industry" data-drupal-link-system-path="taxonomy/term/2401">Agriculture, Tourism, Natural Resources and Industry</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/topic/business-start-up-and-entrepreneurship" data-drupal-link-system-path="taxonomy/term/2300">Business Start-up and Entrepreneurship</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/topic/hr-hiring-managing-and-training" data-drupal-link-system-path="taxonomy/term/2283">HR: Hiring, Managing and Training</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/topic/loans-and-incentives" data-drupal-link-system-path="taxonomy/term/2282">Loans and Incentives</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/topic/productivity-and-innovation" data-drupal-link-system-path="taxonomy/term/2286">Productivity and Innovation</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/topic/permits-licensing-and-business-tax" data-drupal-link-system-path="taxonomy/term/2291">Permits, Licensing and Business Tax</a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+
+      </div>
+    
+          <div  class="layout__region layout__region--second">
+        <nav role="navigation" aria-labelledby="-menu" class="block block-menu navigation menu--megamenu">
+      
+  <h2 id="-menu">Business Services</h2>
+  
+
+        
+              <ul class="menu">
+                    <li class="menu-item">
+        <a href="/en/search?f%5B0%5D=content_type%3Aservice&amp;f%5B1%5D=service_category%3A528" data-drupal-link-query="{&quot;f&quot;:[&quot;content_type:service&quot;,&quot;service_category:528&quot;]}" data-drupal-link-system-path="search">Online Business and Industry Services</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/feature/search-for-tenders-and-procurement-opportunities" data-drupal-link-system-path="node/69530">View Tender Opportunities</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/information/economic-development-innovation-and-trade/business-navigator" data-drupal-link-system-path="node/69004">Contact a Business Navigator</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/feature/pei-business-corporate-registry" data-drupal-link-system-path="node/69507">PEI Business/Corporate Registry</a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+
+      </div>
+    
+  </div>
+  <div class="layout layout--onecol">
+    <div  class="layout__region layout__region--content">
+      <nav role="navigation" aria-labelledby="-menu" class="block block-menu navigation menu--megamenu">
+      
+  <h2 id="-menu">Business Segments</h2>
+  
+
+        
+              <ul class="menu">
+                    <li class="menu-item">
+        <a href="/en/topic/exporting-from-pei" data-drupal-link-system-path="taxonomy/term/2039">Exporting from PEI</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/topic/investing-in-pei" data-drupal-link-system-path="taxonomy/term/2037">Investing in PEI</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/topic/pei-economy" data-drupal-link-system-path="taxonomy/term/2038">PEI Economy</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/topic/supporting-business" data-drupal-link-system-path="taxonomy/term/2040">Supporting Business</a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+
+    </div>
+  </div>
+
+              <div class="see-more-link tw-hidden lg:tw-block tw-pt-2">
+          
+  
+
+
+
+
+    <a  data-component-id="ew_components:button" href="/en/topic/business" class="ew-button ew-button--primary tw-py-2.5 tw-px-8 tw-text-center">
+        See more Business Topics
+          
+      </a>
+
+        </div>
+        <div class="see-more-link tw-py-5 lg:tw-hidden tw-pt-2">
+          <a href="/en/topic/business" class="tw-inline-flex tw-flex-row tw-items-center tw-gap-2">
+            <span class="tw-text-base tw-font-headers tw-text-dark tw-font-medium tw-tracking-[-0.01em]">
+              See more Business Topics
+            </span>
+            
+
+
+
+      <i  data-component-id="ew_components:icon" class="ew-icon icon icon-arrow-right tw-text-primary-green"></i>
+  
+          </a>
+        </div>
+            </div>
+
+
+
+            </div>                  </li>
+                                
+        <li class="has-menu menu-item dropdown">
+          <a href="/en/topic/government" data-drupal-link-system-path="taxonomy/term/2042">Government</a>
+                                  <button class="tw-dropdown-toggle collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    aria-expanded="false"
+                    data-bs-target="#government"
+                    aria-controls="government">
+            </button>
+                                          <div id='government' class="children-menu collapse">            
+  
+  <div class="menu_link_content menu-link-contentmain view-mode-default menu-dropdown menu-dropdown-0 menu-type-default">
+                <div class="layout layout--twocol-section layout--twocol-section--50-50">
+
+          <div  class="layout__region layout__region--first">
+        <nav role="navigation" aria-labelledby="-menu" class="block block-menu navigation menu--megamenu">
+      
+  <h2 id="-menu">Government Topics</h2>
+  
+
+        
+              <ul class="menu">
+                    <li class="menu-item">
+        <a href="/en/topic/agencies-boards-and-commissions" data-drupal-link-system-path="taxonomy/term/2160">Agencies, Boards and Commissions</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/topic/departments" data-drupal-link-system-path="taxonomy/term/2044">Departments</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/topic/executive-council-office" data-drupal-link-system-path="taxonomy/term/2182">Executive Council Office</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/topic/health-pei" data-drupal-link-system-path="taxonomy/term/2163">Health PEI</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/topic/innovation-pei" data-drupal-link-system-path="taxonomy/term/2173">Innovation PEI</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/topic/municipal-governments" data-drupal-link-system-path="taxonomy/term/2411">Municipal Governments</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/topic/premier-of-prince-edward-island" data-drupal-link-system-path="taxonomy/term/2043">Premier of Prince Edward Island</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/publications" data-drupal-link-system-path="node/69555">Publications</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/topic/skillspei" data-drupal-link-system-path="taxonomy/term/2488">SkillsPEI</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/topic/tourism-pei" data-drupal-link-system-path="taxonomy/term/2144">Tourism PEI</a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+
+      </div>
+    
+          <div  class="layout__region layout__region--second">
+        <nav role="navigation" aria-labelledby="-menu" class="block block-menu navigation menu--megamenu">
+      
+  <h2 id="-menu">Government Services</h2>
+  
+
+        
+              <ul class="menu">
+                    <li class="menu-item">
+        <a href="/en/service/apply-to-engage-pei" data-drupal-link-system-path="node/58442">Apply to Engage PEI</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/phone" data-drupal-link-system-path="phone">Employee Directory</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/legislation?f%5B0%5D=glossary_az%3AA" data-drupal-link-query="{&quot;f&quot;:[&quot;glossary_az:A&quot;]}" data-drupal-link-system-path="node/69548">Legislation</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/news" data-drupal-link-system-path="node/69557">News</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/publications/orders-in-council" data-drupal-link-system-path="node/69568">Orders in Council</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/service/public-disclosure-of-expenses" data-drupal-link-system-path="node/58525">Public Disclosures</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/service/make-a-request-for-information-foipp" data-drupal-link-system-path="node/58439">Request for Information (FOIPP)</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/royalgazette" data-drupal-link-system-path="royalgazette">Royal Gazette</a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+
+      </div>
+    
+  </div>
+
+              <div class="see-more-link tw-hidden lg:tw-block tw-pt-2">
+          
+  
+
+
+
+
+    <a  data-component-id="ew_components:button" href="/en/topic/government" class="ew-button ew-button--primary tw-py-2.5 tw-px-8 tw-text-center">
+        See more Government Topics
+          
+      </a>
+
+        </div>
+        <div class="see-more-link tw-py-5 lg:tw-hidden tw-pt-2">
+          <a href="/en/topic/government" class="tw-inline-flex tw-flex-row tw-items-center tw-gap-2">
+            <span class="tw-text-base tw-font-headers tw-text-dark tw-font-medium tw-tracking-[-0.01em]">
+              See more Government Topics
+            </span>
+            
+
+
+
+      <i  data-component-id="ew_components:icon" class="ew-icon icon icon-arrow-right tw-text-primary-green"></i>
+  
+          </a>
+        </div>
+            </div>
+
+
+
+            </div>                  </li>
+                                
+        <li class="has-menu menu-item dropdown">
+          <a href="/en/topic/online-services" data-drupal-link-system-path="taxonomy/term/2849">Online Services</a>
+                                  <button class="tw-dropdown-toggle collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    aria-expanded="false"
+                    data-bs-target="#online-services"
+                    aria-controls="online-services">
+            </button>
+                                          <div id='online-services' class="children-menu collapse">            
+  
+  <div class="menu_link_content menu-link-contentmain view-mode-default menu-dropdown menu-dropdown-0 menu-type-default">
+                <div class="layout layout--twocol-section layout--twocol-section--50-50">
+
+          <div  class="layout__region layout__region--first">
+        <nav role="navigation" aria-labelledby="-menu" class="block block-menu navigation menu--megamenu">
+      
+  <h2 id="-menu">Online services</h2>
+  
+
+        
+              <ul class="menu">
+                    <li class="menu-item">
+        <a href="/en/search?f%5B0%5D=content_type%3Aservice&amp;f%5B1%5D=service_category%3A528" data-drupal-link-query="{&quot;f&quot;:[&quot;content_type:service&quot;,&quot;service_category:528&quot;]}" data-drupal-link-system-path="search">Business and Industry</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/search?f%5B0%5D=content_type%3Aservice&amp;f%5B1%5D=service_category%3A530" data-drupal-link-query="{&quot;f&quot;:[&quot;content_type:service&quot;,&quot;service_category:530&quot;]}" data-drupal-link-system-path="search">Engage with Government</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/search?f%5B0%5D=content_type%3Aservice&amp;f%5B1%5D=service_category%3A529" data-drupal-link-query="{&quot;f&quot;:[&quot;content_type:service&quot;,&quot;service_category:529&quot;]}" data-drupal-link-system-path="search">Education</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/search?f%5B0%5D=content_type%3Aservice&amp;f%5B1%5D=service_category%3A538" data-drupal-link-query="{&quot;f&quot;:[&quot;content_type:service&quot;,&quot;service_category:538&quot;]}" data-drupal-link-system-path="search">Environment</a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+
+      </div>
+    
+          <div  class="layout__region layout__region--second">
+        <nav role="navigation" aria-labelledby="-menu" class="block block-menu navigation menu--megamenu">
+            
+  <h2 class="visually-hidden" id="-menu">Mega Menu (Insert)</h2>
+  
+
+        
+              <ul class="menu">
+                    <li class="menu-item">
+        <a href="/en/search?f%5B0%5D=content_type%3Aservice&amp;f%5B1%5D=service_category%3A531" data-drupal-link-query="{&quot;f&quot;:[&quot;content_type:service&quot;,&quot;service_category:531&quot;]}" data-drupal-link-system-path="search">Family and Community</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/search?f%5B0%5D=content_type%3Aservice&amp;f%5B1%5D=service_category%3A532" data-drupal-link-query="{&quot;f&quot;:[&quot;content_type:service&quot;,&quot;service_category:532&quot;]}" data-drupal-link-system-path="search">Health</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/search?f%5B0%5D=content_type%3Aservice&amp;f%5B1%5D=service_category%3A533" data-drupal-link-query="{&quot;f&quot;:[&quot;content_type:service&quot;,&quot;service_category:533&quot;]}" data-drupal-link-system-path="search">Home and Property</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/search?f%5B0%5D=content_type%3Aservice&amp;f%5B1%5D=service_category%3A534" data-drupal-link-query="{&quot;f&quot;:[&quot;content_type:service&quot;,&quot;service_category:534&quot;]}" data-drupal-link-system-path="search">Transportation</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/search?f%5B0%5D=content_type%3Aservice&amp;f%5B1%5D=service_category%3A535" data-drupal-link-query="{&quot;f&quot;:[&quot;content_type:service&quot;,&quot;service_category:535&quot;]}" data-drupal-link-system-path="search">Work</a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+
+      </div>
+    
+  </div>
+
+              <div class="see-more-link tw-hidden lg:tw-block tw-pt-2">
+          
+  
+
+
+
+
+    <a  data-component-id="ew_components:button" href="/en/topic/online-services" class="ew-button ew-button--primary tw-py-2.5 tw-px-8 tw-text-center">
+        See more Online Services Topics
+          
+      </a>
+
+        </div>
+        <div class="see-more-link tw-py-5 lg:tw-hidden tw-pt-2">
+          <a href="/en/topic/online-services" class="tw-inline-flex tw-flex-row tw-items-center tw-gap-2">
+            <span class="tw-text-base tw-font-headers tw-text-dark tw-font-medium tw-tracking-[-0.01em]">
+              See more Online Services Topics
+            </span>
+            
+
+
+
+      <i  data-component-id="ew_components:icon" class="ew-icon icon icon-arrow-right tw-text-primary-green"></i>
+  
+          </a>
+        </div>
+            </div>
+
+
+
+            </div>                  </li>
+            </ul>
+
+
+
+
+  </nav>
+<div class="language-switcher-language-url block block-language block-language-blocklanguage-interface" id="block-gpei-languageswitcher-2" role="navigation">
+  
+    
+      <ul class="links"><li hreflang="en" data-drupal-link-system-path="node/58682" class="en is-active" aria-current="page"><a href="/en/service/atlantic-immigration-program-employer-designation-application" class="language-link is-active" hreflang="en" data-drupal-link-system-path="node/58682" aria-current="page">English</a></li><li hreflang="fr" data-drupal-link-system-path="node/58682" class="fr"><a href="/fr/service/programme-dimmigration-au-canada-atlantique-demande-designation-lemployeur" class="language-link" hreflang="fr" data-drupal-link-system-path="node/58682">Français</a></li></ul>
+  </div>
+<div id="block-gpei-mypeiloginblock" class="block block-gpei-my-pei-login block-gpei-my-pei-login-block">
+  
+    
+      <div class="myPEI_login">
+    <mypei-auth-app></mypei-auth-app>
+</div>
+
+
+
+  </div>
+
+  </div>
+</div>
+    <main role="main">
+      <div class="region region-pre-content">
+    <div data-drupal-messages-fallback class="hidden"></div>
+<div id="block-gpei-config-pages" class="block block-config-pages block-config-pages-block">
+  
+    
+      <div class="config_pages config_pages--type--feedback config_pages--view-mode--full config_pages--feedback--full">
+  <div class="tw-fixed tw-right-0 tw-bottom-8 tw-z-50">
+  <a href="/en/feedback?dept=1839" class="gpei-sticky-button">
+    <span class="gpei-sticky-button__text">
+      Feedback
+    </span>
+  </a>
+</div>
+
+</div>
+
+  </div>
+
+  </div>
+
+    <a id="main-content" tabindex="-1"></a>
+    <div class="layout-content">
+        <div class="region region-content">
+    <div id="block-gpei-breadcrumbs" class="block block-system block-system-breadcrumb-block">
+  
+    
+        <div class="tw-bg-mint">
+    <div class="tw-container">
+      
+
+
+
+      <nav aria-label="breadcrumb">
+      <ol  data-component-id="ew_components:breadcrumb" class="ew-breadcrumb tw-flex tw-flex-wrap tw-list-none">
+                  
+          
+                    
+                      <li  class="ew-breadcrumb__item">
+              <a href="/en">
+                
+                Home
+              </a>
+            </li>
+                            
+          
+                    
+                      <li  class="ew-breadcrumb__item">
+              <a href="/en/topic/online-services">
+                
+                Online Services
+              </a>
+            </li>
+                            
+          
+                    
+                      <li  class="ew-breadcrumb__item">
+              <span>
+                
+                Atlantic Immigration Program – Employer Designation Application
+              </span>
+            </li>
+                        </ol>
+    </nav>
+  
+    </div>
+  </div>
+
+  </div>
+
+    
+
+<article class="node node-full node--type-service node--view-mode-full [&amp;_.layout--onecol_.container]:tw-px-0 tw-mt-10 lg:tw-mt-24">
+  <div class="node__content">
+
+    
+
+<div class="general-header-section tw-container">
+      <div class="tagline tw-font-body tw-font-bold tw-uppercase tw-text-primary-green tw-text-subheader-mobile md:tw-text-headers tw-mb-1 md:tw-mb-3">
+              Online Services
+          </div>
+    <div class="tw-flex tw-flex-row tw-flex-wrap tw-items-end tw-justify-between tw-gap-x-8 tw-gap-y-4">
+            
+                  <h1><span class="field field--name-title field--type-string field--label-hidden">Atlantic Immigration Program – Employer Designation Application</span>
+</h1>
+                
+      
+      </div>
+      <div class="tw-flex tw-flex-col md:tw-flex-row max-md:tw-gap-6 md:tw-space-x-8 tw-justify-between tw-items-start tw-mt-4 md:tw-mt-6">
+                        <div class="date lg:tw-basis-3/5">
+                          Published date:
+                        January 24, 2025
+          </div>
+              
+      
+              <div class="md:tw-ml-auto">
+                  <div class="block block-addtoany block-addtoany-block">
+  
+    
+      <div class="tw-flex tw-flex-row tw-items-end tw-justify-end tw-space-x-4"><div class="tw-font-body tw-text-headers-small tw-text-primary-green tw-uppercase tw-text-nowrap">
+        Share this page
+      </div><span class="a2a_kit a2a_kit_size_28 addtoany_list" data-a2a-url="https://www.princeedwardisland.ca/en/service/atlantic-immigration-program-employer-designation-application" data-a2a-title="Atlantic Immigration Program – Employer Designation Application"><a class="a2a_button_x tw-leading-none" aria-label="Share this page on twitter" target="_top" rel="nofollow noopener"><i class="tw-icon icon-twitter tw-text-inherit"></i></a><a class="a2a_button_facebook tw-leading-none" aria-label="Share this page on facebook" target="_top" rel="nofollow noopener"><i class="tw-icon icon-facebook tw-text-inherit"></i></a><a class="a2a_button_email tw-leading-none" aria-label="Share this page by e-mail" target="_top" rel="nofollow noopener"><i class="tw-icon icon-mail tw-text-inherit"></i></a></span></div>
+  </div>
+
+      
+        </div>
+          </div>
+  </div>
+
+    
+    <div class="main-content tw-pt-5 md:tw-pt-12 tw-pb-6 md:tw-pb-12">
+        <div class="layout layout--twocol-section layout--twocol-section--67-33">
+
+          <div  class="layout__region layout__region--first">
+        <div class="block block-layout-builder block-field-blocknodeservicebody">
+  
+    
+      
+            <div class="field field--name-body field--type-text-with-summary field--label-hidden rich-text field__item"><p>The PEI Office of Immigration is currently experiencing a high volume of applications to the Atlantic Immigration Program and has recently received a reduction in allocations from the Federal government. PEI provincial immigration pathways are dependent upon federal immigration allocations, application volumes, and provincial labour market needs. The Province is currently selecting and prioritizing skilled workers in PEI’s higher-demand sectors.</p>
+<p>As a result of these factors, at this time PEI is limiting applications to the Atlantic Immigration Program to workers in the healthcare, construction, and manufacturing sectors. As a Designated Employer, please consider these limitations before submitting an Endorsement Application for your Candidate.</p>
+<p>Effective January 24. 2025, PEI will only accept new endorsement application packages for workers in the healthcare, construction and manufacturing sectors. Eligible candidates in other sectors are encouraged to submit an Expression of Interest profile for consideration under the Provincial Nominee Program.</p>
+<p>The Atlantic Immigration Program is an employer-driven, <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/atlantic-immigration.html" target="_blank">federal immigration program</a> designed to help fill permanent labour shortages and skill gaps in your business by supporting skilled foreign workers and international graduates for permanent residency.</p>
+<h2>What is the process?</h2>
+<p>Designation is the first step for an employer interested in participating in the program. The designation process is designed to confirm that:</p>
+<ul>
+<li>The Atlantic Immigration Program is the immigration program best suited to address the employer’s needs;</li>
+<li>The employer wants to hire full-time, non-seasonal international candidates, at a minimum of 30 hours/week in PEI;</li>
+<li>The employer and their business has been in continuous, active operation under the same management for at least two years in the Atlantic Region and in good standing as per the program guidelines;</li>
+<li>The employer has agreed to and demonstrated their commitment to maintain a welcoming workplace;</li>
+<li>The employer has committed to supporting the candidate and any accompanying family members’ access to settlement services; and,</li>
+<li>The employer understands and agrees to the reporting requirements for the program.</li>
+</ul>
+<p>If you are interested in being designated to participate in the PEI Atlantic Immigration Program please complete the online form. You are required to complete this designation once. Future use of the program will be supported by your initial designation, provided it remains valid.</p>
+<p>*Please note that home-based businesses and businesses located in residential homes may not be eligible for designation.</p>
+<p>Mandatory Onboarding and Intercultural Competency Training with Immigration, Refugees and Citizenship Canada is required in order to be designated to participate in&nbsp;the program.&nbsp;<strong>You must complete this training prior to submitting your application for Designation. </strong>To register for the mandatory training, please follow this <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/atlantic-immigration/hire-immigrant/employer-training.html?utm_campaign=not-applicable&amp;utm_medium=vanity-url&amp;utm_source=canada-ca_atlantic-immigration-employer-training" target="_blank">link</a>.</p>
+<p>Prior to becoming a Designated Employer&nbsp;in Prince Edward Island, you must also have a valid <a href="/sites/default/files/forms/legal_declaration_-_atlantic_immigration_program_jan_2022.pdf" target="_blank">Certificate of Legal Advice</a>&nbsp;completed. This certificate must be&nbsp;signed by a practicing lawyer in good standing with any provincial/territorial law society in Canada. Please note that this certificate has been updated to reflect the new&nbsp;Atlantic Immigration Program and any certificates previously provided to our office under the Pilot program are no longer considered valid.</p>
+<h2>What information do I need to include with the online application?</h2>
+<p><em>You cannot save a partly finished webform. To complete the online application in one sitting with minimal disruption, gather all necessary information and documents in advance.</em></p>
+<p>You will be asked to provide detailed information related to your business and labour needs including:</p>
+<ul>
+<li>Business and contact information</li>
+<li>Details regarding labour gaps in your business and reasons for hiring through AIP</li>
+<li>Name and contact details of any immigration representative, third-party recruiter, or recruitment/placement agency being used to hire employees, if applicable</li>
+<li>Name and contact details of the settlement services provider(s) involved in creating your Immigrant Settlement Agreement</li>
+<li>Proof of completion of Intercultural Competency Training (upload field provided)</li>
+<li>Date of completion for&nbsp;Onboarding Training</li>
+<li>Completed <a href="/sites/default/files/forms/legal_declaration_-_atlantic_immigration_program_jan_2022.pdf" target="_blank">Certificate of Legal Advice</a></li>
+</ul>
+<h2>How do I apply?</h2>
+<p>You can apply for Employer Designation by clicking the "Apply Now" button below and completing the online form.</p>
+<p>Designation applications must be submitted by the&nbsp;employer and not the candidate directly.</p>
+<p>Please refer to the <a class="pdf-icon" href="/sites/default/files/publications/employer_designation_guidelines.pdf" target="_blank">Employer Designation Guidelines</a> for further information on completing this form.</p>
+<h2>Who can I contact with questions?</h2>
+<p>Forward questions related to the Atlantic Immigration Program to <a href="mailto:immigratepei@gov.pe.ca" target="_blank">immigratepei@gov.pe.ca</a> or call (902) 620-3628.</p>
+<p>&nbsp;</p>
+</div>
+      
+  </div>
+<div class="block block-layout-builder block-field-blocknodeservicefield-service-link">
+  
+    
+      
+<div >
+  <div class="tw-flex tw-flex-row tw-flex-wrap tw-gap-3">
+          <div >
+        
+  
+
+
+
+
+    <a  data-component-id="ew_components:button" href="https://services.princeedwardisland.ca/en/service/atlantic-immigration-program-employer-designation-application#/" class="ew-button ew-button--primary">
+        Apply Now
+          
+      </a>
+
+      </div>
+      </div>
+</div>
+
+  </div>
+<div class="block block-layout-builder block-extra-field-blocknodeservicecontent-moderation-control">
+  
+    
+      
+  </div>
+
+
+
+      </div>
+    
+          <div  class="layout__region layout__region--second">
+        <div class="block block-layout-builder block-field-blocknodeservicefield-resources">
+  
+    
+      
+                        
+
+
+  <div  data-component-id="ew_components:card" class="ew-card ew-card-quicklink-listing">
+                    
+                        <h3 class="ew-card-quicklink-listing__title">
+            Resources
+          </h3>
+              
+          <div class="ew-card-quicklink-listing__content">
+                  <ul class="tw-flex tw-flex-col tw-list-none tw-p-0">
+                          <li>
+                
+  
+
+
+
+          
+    <a  data-component-id="ew_components:button" href="/sites/default/files/publications/employer_designation_guidelines.pdf" class="ew-button ew-button--tertiary">
+              <span>Employer Designation Guidelines</span>
+    
+              <i class="tw-flex icon-arrow-right"></i>
+  
+      </a>
+
+              </li>
+                          <li>
+                
+  
+
+
+
+          
+    <a  data-component-id="ew_components:button" href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/atlantic-immigration.html" class="ew-button ew-button--tertiary">
+              <span>Federal Atlantic Immigration Program</span>
+    
+              <i class="tw-flex icon-arrow-right"></i>
+  
+      </a>
+
+              </li>
+                          <li>
+                
+  
+
+
+
+          
+    <a  data-component-id="ew_components:button" href="/en/service/atlantic-immigration-program-endorsement-application" class="ew-button ew-button--tertiary">
+              <span>Endorsement Application</span>
+    
+              <i class="tw-flex icon-arrow-right"></i>
+  
+      </a>
+
+              </li>
+                      </ul>
+              </div>
+      </div>
+
+
+  </div>
+
+<div class="views-element-container block-views block-views-blockservices-block-featured-services">
+  
+  
+
+  <div  data-component-id="ew_components:card" class="ew-card ew-card-quicklink-listing">
+                    
+                        <h3 class="ew-card-quicklink-listing__title">
+            Online Services
+          </h3>
+              
+          <div class="ew-card-quicklink-listing__content">
+        <div><div class="view view-services view-id-services view-display-id-block_featured_services js-view-dom-id-02110133c9a8a3eee3761a1c0648b38ea4353a27d4a5a8e05871028232c6888a">
+  
+    
+      
+  
+          <div class="tw-mt-6">
+  
+  
+
+
+
+
+    <a  data-component-id="ew_components:button" href="/en/search?f%5B0%5D=content_type%3Aservice" class="ew-button ew-button--primary tw-px-4.5 md:tw-px-6 tw-w-full sm:tw-w-auto">
+        See more services
+          
+      </a>
+
+</div>
+
+      </div>
+</div>
+
+      </div>
+      </div>
+  
+</div>
+<div class="block block-pei-widgets block-general-inquiries-block">
+  
+    
+      
+
+<div class="gpei-blue-block tw-bg-primary-blue tw-py-10 tw-px-8 tw-w-full tw-max-w-100 tw-rounded ">
+      <div class="gpei-blue-block__header h5 tw-mb-5 tw-text-white">
+      General Inquiries
+    </div>
+  
+            <div class="gpei-blue-block__content tw-space-y-10">
+        <div><p><strong>Office of Immigration</strong></p>
+<p><br>94 Euston Street, 2nd Floor<br>PO Box 1176<br>Charlottetown, PE C1A 7M8</p>
+<p>Phone: 902-620-3628&nbsp;<br>Fax: 902-368-5886</p>
+</div>
+
+                  <div class="gpei-blue-block__email">
+            
+  
+
+
+
+          
+    <a  data-component-id="ew_components:button" href="mailto:immigratepei@gov.pe.ca" class="ew-button ew-button--secondary ew-button--dark ew-button--secondary--dark">
+              <span>immigratepei@gov.pe.ca</span>
+    
+              <i class="tw-flex icon-mail"></i>
+  
+      </a>
+
+          </div>
+                      </div>
+      </div>
+
+
+  </div>
+
+      </div>
+    
+  </div>
+
+    </div>
+  </div>
+
+</article>
+
+  </div>
+
+    </div>
+    
+    
+    
+  </main>
+  
+      <footer role="contentinfo" class="tw-bg-primary-green tw-py-10 lg:tw-pt-16 tw-mt-auto [&_a]:tw-text-bright-green [&_p]:tw-text-bright-green">
+      <div class="tw-container">
+        <div class="tw-pb-10 lg:tw-pb-12 tw-grid max-lg:tw-gap-y-10 lg:tw-gap-x-8 3xl:tw-gap-x-[6.19rem] lg:tw-grid-cols-[minmax(13rem,_1fr)_minmax(25rem,_1fr)_minmax(13rem,_1fr)] 2xl:tw-grid-cols-[minmax(20rem,_1fr)_minmax(30rem,_1fr)_minmax(13rem,_1fr)] tw-border-0 tw-border-b tw-border-solid tw-border-bright-green tw-text-md-regular [&amp;_a]:tw-text-md-regular">
+            <div class="region region-footer">
+    <div id="block-gpei-footer-site-branding" class="block block-system block-system-branding-block">
+  
+    
+        <a href="/en" rel="home" class="site-logo">
+              <img src="/themes/custom/gpei/images/gpei-logo.svg" alt="Home" />
+          </a>
+      </div>
+<div id="block-gpei-config-pages-footer-text" class="block block-config-pages block-config-pages-block">
+  
+    
+      <div class="config_pages config_pages--type--footer config_pages--view-mode--support-text config_pages--footer--support-text">
+  <p><a href="https://www.princeedwardisland.ca/en/topic/access-health-care">Accessing healthcare in Prince Edward Island</a></p>
+</div>
+
+  </div>
+
+  </div>
+
+            <div class="region region-footer-menu">
+    <nav role="navigation" aria-labelledby="block-gpei-footertop-menu" id="block-gpei-footertop" class="block block-menu navigation menu--footer-top">
+            
+  <h2 class="visually-hidden" id="block-gpei-footertop-menu">Footer top</h2>
+  
+
+        
+              <ul class="menu">
+                    <li class="menu-item">
+        <a href="/en/information/contact-us" data-drupal-link-system-path="node/59135">Contact Us</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/events" data-drupal-link-system-path="events">Calendar of Events</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/information/transportation-and-infrastructure/access-pei-locations" data-drupal-link-system-path="node/59119">Access PEI Locations</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/news" data-drupal-link-system-path="node/69557">News</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/phone" data-drupal-link-system-path="phone">Employee Directory</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/publications" data-drupal-link-system-path="node/69555">Publications</a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+
+  </div>
+
+            <div class="region region-footer-social-media">
+    <nav role="navigation" aria-labelledby="block-gpei-sociallinks-menu" id="block-gpei-sociallinks" class="block block-menu navigation menu--social-links">
+            
+  <h2 class="visually-hidden" id="block-gpei-sociallinks-menu">Social links</h2>
+  
+
+        
+                <ul class="menu lg:tw-max-w-[10.5rem] [&amp;.menu]:tw-ml-0 lg:[&amp;.menu]:tw-ml-auto lg:tw-mr-6 2xl:tw-mr-0 max-lg:tw-flex max-lg:tw-flex-wrap max-lg:tw-space-x-6 lg:tw-grid lg:tw-grid-cols-4 lg:tw-gap-x-6 lg:tw-gap-y-4">
+              <li class="social-menu-item h-6">
+        <a href="https://www.facebook.com/Govpe" class="tw-text-[1.5rem]">
+          
+
+
+
+      <i  data-component-id="ew_components:icon" class="ew-icon icon icon-facebook"></i>
+  
+          <span class="tw-sr-only">Facebook</span>
+        </a>
+              </li>
+          <li class="social-menu-item h-6">
+        <a href="https://www.instagram.com/peigov" class="tw-text-[1.5rem]">
+          
+
+
+
+      <i  data-component-id="ew_components:icon" class="ew-icon icon icon-instagram"></i>
+  
+          <span class="tw-sr-only">Instagram</span>
+        </a>
+              </li>
+          <li class="social-menu-item h-6">
+        <a href="/en/news/rss-feeds" class="tw-text-[1.5rem]">
+          
+
+
+
+      <i  data-component-id="ew_components:icon" class="ew-icon icon icon-subscribe"></i>
+  
+          <span class="tw-sr-only">Subscribe</span>
+        </a>
+              </li>
+          <li class="social-menu-item h-6">
+        <a href="https://twitter.com/infopei" class="tw-text-[1.5rem]">
+          
+
+
+
+      <i  data-component-id="ew_components:icon" class="ew-icon icon icon-twitter"></i>
+  
+          <span class="tw-sr-only">Twitter</span>
+        </a>
+              </li>
+          <li class="social-menu-item h-6">
+        <a href="https://www.flickr.com/photos/peigov" class="tw-text-[1.5rem]">
+          
+
+
+
+      <i  data-component-id="ew_components:icon" class="ew-icon icon icon-flickr tw-align-middle"></i>
+  
+          <span class="tw-sr-only">Flickr</span>
+        </a>
+              </li>
+          <li class="social-menu-item h-6">
+        <a href="https://www.youtube.com/user/govpeca/featured" class="tw-text-[1.5rem]">
+          
+
+
+
+      <i  data-component-id="ew_components:icon" class="ew-icon icon icon-youtube"></i>
+  
+          <span class="tw-sr-only">Youtube</span>
+        </a>
+              </li>
+          <li class="social-menu-item h-6">
+        <a href="https://www.linkedin.com/company/province-of-pei" class="tw-text-[1.5rem]">
+          
+
+
+
+      <i  data-component-id="ew_components:icon" class="ew-icon icon icon-linkedin"></i>
+  
+          <span class="tw-sr-only">Linkedin</span>
+        </a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+
+  </div>
+
+        </div>
+      </div>
+      <div class="tw-container tw-pt-8 lg:tw-pb-12">
+          <div class="region region-footer-legal">
+    <div id="block-gpei-config-pages-copyright" class="block block-config-pages block-config-pages-block">
+  
+    
+      <div class="config_pages config_pages--type--footer config_pages--view-mode--copyright config_pages--footer--copyright">
+  
+            <div class="field field--name-field-copyright field--type-string field--label-hidden field__item">
+        <p class="my-0">©2025 Government of Prince Edward Island</p>
+      </div>
+      
+</div>
+
+  </div>
+<nav role="navigation" aria-labelledby="block-gpei-footer-menu" id="block-gpei-footer" class="block block-menu navigation menu--footer">
+            
+  <h2 class="visually-hidden" id="block-gpei-footer-menu">Footer</h2>
+  
+
+        
+              <ul class="menu">
+                    <li class="menu-item">
+        <a href="/en/information/executive-council-office/privacy-and-security" data-drupal-link-system-path="node/59317">Privacy</a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/information/executive-council-office/website-disclaimer-and-copyright-policy" data-drupal-link-system-path="node/59318">Disclaimer </a>
+              </li>
+                <li class="menu-item">
+        <a href="/en/information/executive-council-office/website-accessibility-policy" data-drupal-link-system-path="node/59319">Accessibility</a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+
+  </div>
+
+      </div>
+    </footer>
+  </div>
+  </div>
+
+    
+    <script src="/sites/default/files/js/js_z5KFSXe0OOx2M6pPzSkV4w4Lk5T0tLN7IM619YT0Kl4.js?scope=footer&amp;delta=0&amp;language=en&amp;theme=gpei&amp;include=eJx1jksOwyAMRC-E4EiWBa7jFjDCjpTcvh-litqqm5l5bzVYiiv2PeEx4mVq90CbV-m3VOY6sMYDA6tyJXDkxI_45ohX3D5lCzxIki_U6DWh7fCsqiw9_RiwPGW4BSOceQEcAri6Zm2jklP644M5uphLtvfp09wBjt1azA"></script>
+<script src="https://static.addtoany.com/menu/page.js" defer></script>
+<script src="/sites/default/files/js/js_G0J3HENN0m23SB5wgxGqc6Zn2svIrkkoMO21IiLtal8.js?scope=footer&amp;delta=2&amp;language=en&amp;theme=gpei&amp;include=eJx1jksOwyAMRC-E4EiWBa7jFjDCjpTcvh-litqqm5l5bzVYiiv2PeEx4mVq90CbV-m3VOY6sMYDA6tyJXDkxI_45ohX3D5lCzxIki_U6DWh7fCsqiw9_RiwPGW4BSOceQEcAri6Zm2jklP644M5uphLtvfp09wBjt1azA"></script>
+
+  </body>
+</html>
